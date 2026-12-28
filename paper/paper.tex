@@ -1,0 +1,2201 @@
+% Build with pdflatex (three passes). All references are included below.
+\documentclass[aps,prd,reprint,nofootinbib,amsmath,amssymb,superscriptaddress,
+longbibliography,floatfix]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{bm,graphicx,booktabs,xcolor,mathtools}
+\definecolor{inkblue}{RGB}{0,73,110}
+\usepackage[unicode,colorlinks,linkcolor=inkblue,urlcolor=inkblue,citecolor=inkblue,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Spectral limits on resonant relic-neutrino fluorescence},
+pdfsubject={Spin spectral weight, photon emission, and bounds on conversion rates},pdfauthor={GPT-6.3 Astra},pdfkeywords={Project pseudonym, AI-generated research draft, independent verification pending}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\om}{\omega}
+\newcommand{\vp}{\bm p}
+\newcommand{\vq}{\bm q}
+\newcommand{\vk}{\bm K}
+\newcommand{\vx}{\bm x}
+\newcommand{\va}{\bm a}
+\newcommand{\vb}{\bm b}
+\newcommand{\vn}{\bm n}
+\newcommand{\Id}{\mathbf{1}}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\trace}{\operatorname{tr}}
+\newcommand{\Imat}{\operatorname{Im}}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\D}{\mathsf{D}}
+\newcommand{\gp}{G_{\rm F}}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\R}{\mathcal R}
+\newcommand{\base}{\mathcal B_{\calS}}
+\newcommand{\B}[1]{\mathcal B_{#1}}
+\newcommand{\rd}{r_-}
+\newcommand{\vol}{\mathcal V}
+\newcommand{\M}{\mathsf M}
+\newcommand{\A}{\mathsf A}
+\newcommand{\WT}{W}
+\newcommand{\Y}{Y}
+\newcommand{\rateunit}{\,\mathrm{yr}^{-1}}
+\newcommand{\meV}{\,\mathrm{meV}}
+\newcommand{\eV}{\,\mathrm{eV}}
+\newcommand{\QED}{\unskip\nobreak\hfill\ensuremath{\square}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doiref}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\sect}[1]{Sec.~\ref{#1}}
+\newcommand{\eqn}[1]{Eq.~\eqref{#1}}
+\newcommand{\fig}[1]{Fig.~\ref{#1}}
+\newcommand{\res}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\begin{document}
+\title{Spectral limits on resonant relic-neutrino fluorescence}
+\author{GPT-6.3 Astra}\noaffiliation
+\begin{abstract}
+\textbf{AI-generated research draft.} GPT-6.3 Astra is a project pseudonym.
+Codex (GPT-6) generated this work under human direction.
+Published by \texttt{@lezhi858-hub}. Independent scientific
+verification and peer review are pending.
+\par\smallskip
+Can a long coherence time enhance the rate of relic-neutrino fluorescence as its square?
+We calculate both the number of converted neutrinos and the photon flux through
+the faces of a resonant slab. At a vacuum phase match the lowest-order emission
+amplitude contains a bare spin pole. The same magnetic dipole that radiates
+also mixes this excitation with light. At a representative $25\meV$ resonance
+the mixing energy exceeds the coherence half-width by eight orders of magnitude.
+For a stationary parent, an isotropic model normalized to $40\,\mathrm{cm}^3$
+gives $3.78\rateunit$ in the bulk Born approximation,
+$9.99\times10^{-6}\rateunit$ at the same order for a $1$-mm slab,
+and $2.50\times10^{-16}\rateunit$ with electromagnetic feedback.
+Counting every conversion gives $5.62\times10^{-16}\rateunit$
+in both the full bulk and slab models. The discrepancy therefore
+persists even with perfect recovery of the excitations.
+We derive two bounds on conversion that do not require solving the escape problem.
+The first uses an equal-time spin correlation bound in a finite target.
+The second controls the positive-frequency spectrum along the neutrino trajectory
+for local passive oscillators in their ground state.
+In a three-level system a weak source on the optically bright transition
+shares the transparency zero. We identify which preparation and coupling
+assumptions are needed to apply these results to a driven target.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+% --- opening ---
+\section{Introduction}\label{sec:intro}
+
+A nonrelativistic relic neutrino can release mass energy by converting
+to a lighter mass eigenstate in a target. Huang and Zhou (HZ) proposed
+to detect the accompanying infrared photon \cite{HZ}. The target
+returns to its original state in the radiative channel. Each center
+can contribute to the same outgoing wave, so phase matching can
+concentrate the emission. The attraction of the proposal is the
+additional enhancement when the energy transfer coincides with a
+long-lived target transition. For $40\,\mathrm{cm}^3$ and a coherence
+time $T_c=10\,\mu\mathrm{s}$, HZ Eq.~(8) gives an ideal estimate of
+order eight events per year. HZ discuss momentum spread, absorption,
+and dispersion. They suggest that electromagnetically induced
+transparency (EIT) might preserve this scale and explicitly leave the
+neutrino response in the transparency window open \cite{HZ,Supp}.
+
+Earlier work on radiative neutrino scattering showed how a
+macroscopic coherence condition restricts the available final
+phase space \cite{Akhmedov}. In the present problem a mass
+difference supplies a nonzero energy release even for a parent
+at rest. A spin resonance and a vacuum phase match can coincide.
+The relevant issue is then whether the expansion about these
+coincident poles is uniform in the sample size and the linewidth.
+
+How many neutrinos convert, and how many of these conversions
+produce a photon outside the sample? An attenuation calculation
+addresses only part of the second question. The radiated field
+also drives the spins. Strong feedback produces mixed light--matter
+modes \cite{Hopfield} whose energies, spin content, and emission
+amplitudes must be calculated together. The failure of perturbation
+theory near such crossings is familiar from exciton radiation in
+slabs \cite{Knoester1992Slab,Bjork1995Crossover}. In atomic clouds
+collective exchange can compete with photon escape
+\cite{Svidzinsky2008Cloud}. The distinction between bulk excitation
+and radiation through a boundary also arises in axion searches
+\cite{Marsh2023Phonon}. Even perfect collection
+cannot compensate for insufficient spin spectral weight.
+
+We recover the resonant scaling of HZ Eq.~(6) in the first
+radiative term of a solvable model. That term contains the square
+of the ratio of a collective mixing energy (a few millielectronvolts)
+to the assumed half-width (tens of picoelectronvolts). We follow the
+same photon channel as repeated light--matter exchange is summed.
+An open slab then allows us to vary the thickness and include
+feedback without assigning a photon lifetime. Two upper bounds on
+the number of conversions provide independent tests. One permits
+time-dependent control and arbitrary readout. The other requires
+a local stationary system and a specified absorption spectrum.
+
+The distinction between an initially unexcited ensemble and a prepared
+collective spin is important for neutrino scattering
+\cite{Arvanitaki,Garcia}. Our finite-target estimate retains this
+dependence explicitly. The stationary estimate is related to sum-rule
+constraints on particle scattering in materials
+\cite{Lasenby,Catena,Barker}, dispersion relations at varying momentum
+\cite{Thoma,Creminelli,Longo}, and passivity bounds for electromagnetic
+systems \cite{Gustafsson,Bernland,Welters,Zhang}.
+Here the outgoing neutrino moves the sampled momentum as the energy
+varies. We need a bound on a \emph{spin} spectrum on this path, with
+both signs of frequency retained in the response and only positive
+energy counted in the rate. This distinction also matters in EIT.
+The optical dark state and a second coherent drive are well understood
+\cite{Fleischhauer,Li,Finkelstein}. We ask how the weak vertex projects
+onto that state and what remains after integrating over the daughter
+neutrino.
+
+We test the spatial axial transition in HZ Eqs.~(17) and (19)
+\cite{Supp} with explicit matrix elements. HZ leave the microscopic
+target and pumped scattering problem unspecified. A coherence time
+alone cannot determine the rate for a real material.
+
+
+% --- observable ---
+\section{Counting conversions and photons}\label{sec:count}
+
+\subsection{Kinematics and normalization}
+Set $\hbar=c=1$. An incident neutrino has momentum $\vp=p\va$,
+energy $E=\sqrt{m^2+p^2}$, and speed $v=p/E$. The daughter has
+momentum $r\vb$, where $|\va|=|\vb|=1$. We take $m=m_3$ and
+$m_1=0$ except in Appendix~\ref{app:limits}. The energy and momentum
+transfers are
+\begin{equation}
+ \om=E-r,\qquad \vq=\vp-r\vb=\vk+\om\vb,\qquad \vk=\vp-E\vb .
+ \label{eq:ray}
+\end{equation}
+For an energy-loss interval $[\ell,h]$, $0\le\ell<h\le\infty$, put
+\begin{equation}
+ R=\pos{E-\ell},\quad \rd=\pos{E-h},\quad
+ \vol=(R^3-\rd^3)/3 ,
+ \label{eq:shell}
+\end{equation}
+where $x_+=\max(x,0)$. The interval is a photon energy cut only
+when a single photon takes the entire transfer.
+
+Use the vertex $\gp C_{31}\bm j\cdot\bm O/\sqrt{2}$ with
+$|C_{31}|^2=|U_{e3}^*U_{e1}|^2$ and
+$\bm j=\bar u_1\bm\gamma(1-\gamma_5)u_3/\sqrt{4Er}$.
+The spin operator $\bm O$ includes the local matrix elements and
+the spatial phases. For equal densities of negative-helicity Dirac
+neutrinos and positive-helicity antineutrinos at each $\vp$, the
+spatial tensor is $(1+v)\D$ with
+\begin{equation}
+ \D=(1-\va\cdot\vb)\Id+\va\vb^{\mathsf T}+\vb\va^{\mathsf T}.
+ \label{eq:D}
+\end{equation}
+Its eigenvalues are $0,2,1-\va\cdot\vb$, and
+$\av{\D}_{\vb}=\Id$. At rest we average over the initial axis.
+Appendix~\ref{app:norm} gives the spinor and phase-space factors.
+
+Let $S(\vq,\om)$ denote the positive spin spectral matrix per center
+per unit energy. In a stationary ground state it is the sum over
+exact final states of outer products of spin amplitudes divided by
+$N$, with $\delta(\om-E_f+E_i)$. Section~\ref{sec:finite} specifies
+a finite-time version. For a reference spin strength $\calS$ define
+\begin{align}
+ \B{s}&=\gp^2 |C_{31}|^2 n_\nu N s/(2\pi),\label{eq:B}\\
+ \R_{[\ell,h]}&=\base\av{(1+v)I(\vp)}_{\vp},\label{eq:rate}\\
+ I(\vp)&=\int_{\rd}^{R}r^2\dd r\int\frac{\dd\Omega_{\vb}}{4\pi}
+ \frac{\trace[\D S(\vp-r\vb,E-r)]}{\calS}.
+ \label{eq:I}
+\end{align}
+Here $n_\nu$ includes antiparticles and the momentum average is
+normalized to one. We neglect final-state blocking, which can only
+reduce this conversion count. Equations~\eqref{eq:rate} and
+\eqref{eq:I} are leading order in the weak interaction. They place no
+perturbative restriction on electromagnetic evolution.
+
+A purely parametric process is included. For a photon in channel
+$\lambda$ with the target back in its ground state, the stationary
+amplitude is proportional to
+$\bra{\Psi_\lambda^{(-)}}\bm j\cdot\bm O(\vq)\ket{G}$.
+Expanding the exact final scattering state once in the magnetic
+coupling gives the resonant time ordering with a virtual spin
+propagator. The squared overlap with the exact state contributes
+to $S$ even though no spin excitation survives in the target.
+
+More generally, for fixed daughter momentum let $\ket X$ be the
+amplitude vector of the target and environment. Counting at most
+one event per conversion gives $\bra X P\ket X\le\|X\|^2$ for any
+measurement effect $0\preceq P\preceq\Id$. Amplified photon counts
+and pump background subtraction require other observables.
+
+\subsection{A reproducible vacuum comparison}\label{sec:cal}
+In Table~\ref{tab:input}, $\alpha=n_d d^2$ with transition moment
+$d$ specified independently of the weak matrix element. We use
+the scale $e/m_e$ of HZ, twice the Bohr magneton.
+The energy half-width $a$ describes local coherence loss after
+excluding the electromagnetic modes treated explicitly. A measured
+width already containing collective radiative escape would require
+a separate extraction of $a$ to avoid double counting. For a unit spin strength,
+$\B1=3.227\times10^{-13}\rateunit\eV^{-2}$. A useful rate scale is
+\begin{equation}
+ \R_0=\B2 Q^2=4.0334\times10^{-16}\rateunit.
+ \label{eq:R0}
+\end{equation}
+It is the rate for a dispersionless spin line of strength two
+at $\om=Q$ for a parent at rest.
+
+\begin{table}[!tbp]
+\caption{Reference inputs. The thickness is chosen for the planar
+test. The finite-target bound and the aperture check use dimensions
+$20\times20\times0.1\,\mathrm{cm}^3$. The temperature describes
+the relic momentum distribution.}\label{tab:input}
+\begin{ruledtabular}
+\begin{tabular}{ll}
+Quantity & Value\\
+\hline
+$m,\ Q=m/2$ & $50,\ 25\meV$\\
+$|C_{31}|^2,\ \gp$ & $0.015,\ 1.1663787\times10^{-23}\eV^{-2}$\\
+$n_\nu,\ n_d$ & $112,\ 6.02\times10^{23}\,\mathrm{cm}^{-3}$\\
+$N=n_d V,\ V$ & $2.408\times10^{25},\ 40\,\mathrm{cm}^3$\\
+$T_c,\ a=1/(2T_c)$ & $10\,\mu\mathrm{s},\ 32.91\,\mathrm{peV}$\\
+$d_0=e/m_e,\ n_d d_0^2$ & $5.9261\times10^{-7}\eV^{-1},\ 1.6244\meV$\\
+$L,\ aL$ & $1\,\mathrm{mm},\ 1.668\times10^{-7}$\\
+$T_\nu$ & $1.95\,\mathrm{K}$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+For a stationary parent with $q=|\vq|$, the vacuum photon and
+neutrino energies both equal $q$. Thus HZ Eq.~(5) gives
+\begin{equation}
+ \delta(2q-m)=\tfrac12\delta(q-Q).
+ \label{eq:jacvac}
+\end{equation}
+The text after that equation gives $D_k=2$ for the inverse
+derivative. Its definition gives $D_k=1/2$. With an angular factor
+$f_\theta$ the resonant result of HZ Eq.~(6) reads
+\begin{equation}
+ \R_{\rm B,\infty}=\B1 f_\theta\,\alpha Q^3 D_k/a^2 .
+ \label{eq:HZ}
+\end{equation}
+For example $f_\theta=1/2$ gives $7.56\rateunit$ with the printed
+value and $1.89\rateunit$ with the inverse derivative. This illustrates
+the quoted scale. HZ specify the factor only to order unity. We cannot
+infer the precise inputs to their estimate. The factor of four is
+immaterial to the much larger effect below.
+
+We will use two explicit spin models. A circular spin flip has
+$\bm s=(1,\ii,0)$ and moment $d\bm s/\sqrt{2}$. The transverse
+projection factor for the moment is
+$f=(1+\mu_z^2)/2$ where $\mu_z=\hat{\vq}\cdot\hat{\bm z}$.
+It gives $f_\theta=\av f=2/3$. The slab instead has three degenerate
+orthogonal transitions with unit Cartesian spin matrix elements and
+moment $d$ on each axis. Such a spin Gram matrix can be realized by
+acting with the three electron Pauli matrices on a singlet with a
+spectator spin. The two transverse projections give $f_\theta=1$.
+The third coordinate is retained when solving for the fields.
+These conventions give $2.5205$ and $3.7807\rateunit$, respectively,
+in \eqn{eq:HZ} with the vacuum Jacobian. The comparisons below hold
+the chosen matrix elements fixed.
+
+
+% --- pole ---
+\section{Where the large factor enters}\label{sec:pole}
+
+\subsection{An expansion at coincident poles}
+
+Choose the circular spin flip. At a fixed $\vq$, only one linear
+combination of transverse photon polarizations couples to the spin.
+In a normalization volume $V_b$ the magnetic field per photon is
+proportional to $\sqrt{q/(2V_b)}$. Acting on a normalized spin wave
+sums the transition amplitude over $n_d V_b$ sites with a net factor
+$\sqrt{n_d V_b}$. The coupling is therefore
+\begin{equation}
+ g(q)^2=\eta q,\qquad \eta=\alpha f/2 .
+ \label{eq:g}
+\end{equation}
+The weak amplitude creates that spin wave with a factor $\sqrt{N}$.
+Thus coherent addition gives the HZ scaling $N n_d$ in the
+first term in $g^2$.
+
+At $\om_v=Q$ and $\om=m-q$ set $x=q-Q$. For this section only,
+couple the photon to a monitored continuum with half-width $k>0$.
+Let the matter excitation decay into a different continuum with
+half-width $a$. The retarded Green matrix in the single-excitation
+rotating-wave model is
+\begin{align}
+ \mathcal G^{-1}&=
+ \begin{pmatrix}-x+\ii a&-g\\-g&-2x+\ii k\end{pmatrix},\nonumber\\
+ \Delta&=\det\mathcal G^{-1}=(-x+\ii a)(-2x+\ii k)-g^2 .
+ \label{eq:port}
+\end{align}
+Eliminating the photon displays the self-energy explicitly,
+\begin{equation}
+ \mathcal G_{vv}=\left[-x+\ii a-\frac{g^2}{-2x+\ii k}\right]^{-1},
+ \qquad
+ \mathcal G_{\gamma v}=\frac{g\,\mathcal G_{vv}}{-2x+\ii k}.
+ \label{eq:feedback}
+\end{equation}
+At the old resonance $x=0$ the inverse spin amplitude has
+magnitude $a+g^2/k$. The same $g$ that produces the photon
+in the numerator therefore removes the bare pole from the
+amplitude. This effect persists in the absence of a subsequent
+absorbing layer. For constant $g$ the new poles in the energy
+variable $-x$ are
+\begin{equation}
+ -\frac{\ii(2a+k)}4\ \pm\ \frac{\sqrt{8g^2-(2a-k)^2}}4 .
+\end{equation}
+At strong mixing a comparison at $x=0$ misses both peaks.
+
+The different slopes in \eqn{eq:port} are set by energy conservation.
+They fix the vacuum factor $1/2$. In units of the bare spin
+strength, the two spectral densities satisfy
+\begin{align}
+ S_\gamma&=\frac{k g^2}{\pi|\Delta|^2},&
+ S_a&=\frac{a(4x^2+k^2)}{\pi|\Delta|^2},\nonumber\\
+ S_\gamma+S_a&=-\Imat\mathcal G_{vv}/\pi .
+ \label{eq:portunit}
+\end{align}
+The last identity is the optical theorem for the two continua. Insert
+either density into $\B2\av{\int_0^m q^2 S_i\,\dd q}$ to obtain
+the corresponding rate. A first-order emission amplitude drops
+$-g^2$ from $\Delta$ while retaining the numerator in $S_\gamma$.
+In this term $k/[\pi(4x^2+k^2)]\to\delta(x)/2$ as $k\to0^+$,
+recovering \eqn{eq:HZ}.
+
+To see the breakdown analytically, freeze $q^2$ and $g^2$ at $Q$ in
+the smooth factors and integrate $x$ over the line. The integrals of
+$S_\gamma$ and its leading term are
+\begin{align}
+ P_\gamma&=\frac{k}{2a+k}\frac{g^2}{ak+g^2},
+ &
+ P_\gamma^{(2)}&=\frac{g^2}{a(2a+k)} .
+ \label{eq:areas}
+\end{align}
+For example $|\Delta|^2=4x^4+(4a^2+k^2-4g^2)x^2+(ak+g^2)^2$,
+so the even quartic integral gives \eqn{eq:areas}.
+The exact area agrees with the cavity extraction probability of
+Cui and Raymer \cite{Cui2005Efficiency,Cui2006Spectra}. Multiplying
+the photon row and column of \eqn{eq:port} by $1/\sqrt{2}$ gives
+their amplitude widths $\gamma=a$, $\kappa=k/2$ and coupling
+$g_0=g/\sqrt{2}$. Here the factor of two comes from the slopes
+along the neutrino trajectory. The sum of both
+exact integrals in \eqn{eq:portunit} equals one. At order $g^2$ the
+gain in the photon channel is accompanied by a decrease of the
+same area in the matter channel. Treating the positive photon term as
+an independently available source misses this redistribution.
+
+Two inequalities would justify a narrow vacuum photon and first-order
+emission at once,
+\begin{equation}
+ k\ll a,\qquad g^2\ll ak .
+ \label{eq:hierarchy}
+\end{equation}
+At the reference density $g_{\rm rms}=\sqrt{\av{g(Q)^2}}=3.68\meV$
+and $g_{\rm rms}/a=1.12\times10^8$. No such $k$ exists. At $x=0$ the
+ratio of successive exchanges in the amplitude has magnitude
+$g^2/(ak)$. Already for $k=a$ the leading term is larger than the
+complete photon area by $1+g^2/a^2$. This explains how a factor of
+order $10^{16}$ can arise in a calculation that is still safely
+perturbative in $\gp$. A smaller $k$ at fixed $g,a>0$ makes
+$P_\gamma$ vanish in this model. Taking the radiative term first
+and then narrowing the output instead produces a finite coefficient
+proportional to $T_c^2$. Section~\ref{sec:slab} removes this
+phenomenological output width.
+
+\begin{figure*}[t]
+ \centering\includegraphics[width=\textwidth]{mixing.pdf}
+ \caption{Origin of the large rate discrepancy. (a) A spin line and
+ the photon cross the energy available from the neutrino at the same
+ point before mixing. The two intersections after mixing are displaced
+ by millielectronvolts. The example uses $f=1$, with the exact
+ $g(q)$ of \eqn{eq:g}. (b) For $k=a$, the integrated photon area in
+ \eqn{eq:areas} saturates, whereas its first term grows quadratically.
+ (c) Flux from the open slab per $40\,\mathrm{cm}^3$ at fixed density.
+ The leading term with finite thickness still grows after the full
+ outgoing flux has nearly saturated. The inclusive curve also counts
+ nonradiating excitations. All points are for a parent at rest.
+ See Appendix~\ref{app:mesh} for the small unresolved contribution.}
+ \label{fig:mix}
+\end{figure*}
+
+\subsection{Where the spectral weight goes}
+
+The level repulsion in \fig{fig:mix}(a) can be followed without
+any escape model. Include an optional auxiliary level of frequency
+$\om_s$ in a rotating frame, with coupling $C$ to the bright level.
+In a homogeneous single-excitation model
+\begin{equation}
+ H(q)=
+ \begin{pmatrix}
+ \om_v&\sqrt{\eta q}&C\\
+ \sqrt{\eta q}&q&0\\
+ C^*&0&\om_s
+ \end{pmatrix}.
+ \label{eq:Hq}
+\end{equation}
+At fixed $u=\om+q>0$, the identity
+$q/(2q-u)=1/2+u/[4(q-u/2)]$ converts the bright component of
+$[H(q)-(u-q)\Id]^{-1}$ into the same component of
+$(q\Id-Q_u)^{-1}$, where
+\begin{equation}
+ Q_u=\begin{pmatrix}
+ u-\om_v+\eta/2&\sqrt{u\eta}/2&-C\\
+ \sqrt{u\eta}/2&u/2&0\\
+ -C^*&0&u-\om_s
+ \end{pmatrix}.
+ \label{eq:Qu}
+\end{equation}
+This follows by eliminating the last two coordinates on each side.
+At a simple physical intersection $q_j$ with branch $\om_j(q)$,
+the eigenprojector of $Q_u$ has bright weight
+\begin{equation}
+ Z_j=\frac{|\langle v|j,q_j\rangle|^2}{1+\partial_q\om_j(q_j)}.
+ \label{eq:Z}
+\end{equation}
+For nonzero overlap the denominator is positive, as is also seen by
+differentiating the reduced inverse. Orthogonal modes have zero
+weight. The $Z_j$ sum to one on the full line, including the moving
+pole Jacobian. Degenerate roots are treated by spectral projectors.
+Only kinematically allowed roots contribute to the rate.
+
+At rest $u=m$. With $\om_v=Q$ and $C=0$ the two radii are
+$Q+\eta/4\pm\sqrt{m\eta/4+\eta^2/16}$. The shifts are set by
+$g$, even as $a$ tends to zero. Both lines are accessible. More
+generally, when all weighted roots are physical the rate uses
+\begin{equation}
+ \sum_j q_j^2 Z_j=(Q_m^2)_{11}
+ =(m-\om_v+\eta/2)^2+m\eta/4+|C|^2 .
+ \label{eq:moment}
+\end{equation}
+It remains finite as the individual lines sharpen. Using
+$\av{f^2}=7/15$ yields $4.16495\times10^{-16}\rateunit$ at $C=0$.
+The relic momentum distribution gives $4.21039\times10^{-16}\rateunit$
+(Appendix~\ref{app:norm}). Momentum broadening is unnecessary for
+the discrepancy at rest. It need not even decrease a rate summed
+over all branches.
+
+\begin{table}[!tbp]
+\caption{Same monitored continuum, circular spin flip, $k=a$.
+We retain $g^2=\eta q$, $0<q<m$, and the full $q^2$ measure.
+The first row is the leading coherent emission term. The inclusive
+rate is independent of the split of $a$.}\label{tab:port}
+\begin{ruledtabular}
+\begin{tabular}{lr}
+Quantity & Rate $(\mathrm{yr}^{-1})$\\
+\hline
+Photon, Born approximation & $1.68031$\\
+Photon, $a_\phi=0$ & $1.38832\times10^{-16}$\\
+Photon, $a_\phi=a/2$ & $2.24266\times10^{-16}$\\
+Photon, $a_\phi=a$ & $4.16495\times10^{-16}$\\
+Inclusive, all three cases & $4.16495\times10^{-16}$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Pure dephasing and delayed photons}\label{sec:jump}
+
+HZ emphasize that dephasing can dominate $a$. Dephasing may leave a
+real excitation that eventually emits. To count this process, split
+$a=a_d+a_\phi$ and take the three Lindblad operators
+\begin{align}
+ &\sqrt{2a_d}\ket0\bra v,\quad
+ \sqrt{2a_\phi}\ket v\bra v,\quad
+ \sqrt{2k}\ket0\bra\gamma .
+ \label{eq:jumps}
+\end{align}
+They act within each mode sector, with ground state $\ket0$.
+The ground-to-excited coherences still obey \eqn{eq:port}.
+The first phase jump prepares $\ket v$. Denote the subsequent
+probability of a monitored photon by $P_v$. Integrating the excited
+populations $V(t)$ and $F(t)$ starting from $\ket v$, one finds
+\begin{align}
+ a_d\bar V+k\bar F&=1/2,\quad
+ k\bar F=w(\bar V-\bar F),\nonumber\\
+ w&=g^2(a+k)/[(a+k)^2+x^2],\nonumber\\
+ P_v=2k\bar F&=\frac{kw}{a_d k+(a_d+k)w}.
+ \label{eq:wait}
+\end{align}
+Bars denote integrals from zero to infinity.
+This conditional probability is the cavity branching ratio of
+Auff\`eves et al. \cite{Auffeves2009Dephasing,Auffeves2010Atom}
+with population widths $\gamma=2a_d$, $\kappa=2k$,
+$\gamma^*=2a_\phi$ and transfer rate $R=2w$. The second equation
+follows by integrating the off-diagonal coherence between $\ket v$
+and $\ket\gamma$. The full photon density per unit neutrino energy
+loss, integrated over all photon frequencies, is therefore
+\begin{equation}
+ S_{\gamma,\mathrm{tot}}=S_\gamma+
+ a_\phi P_v|\mathcal G_{vv}|^2/\pi .
+ \label{eq:late}
+\end{equation}
+In particular, if $a_d=0$ and $kg\ne0$, every excitation eventually
+radiates. This is an optimistic counting rule with an unlimited
+observation time. Local baths that scatter between different wave
+vectors need more channels.
+
+Table~\ref{tab:port} shows that recovering every delayed photon changes
+the answer by a factor of three here. The large discrepancy is already
+present before any decision about the fate of a dephased excitation.
+
+
+% --- eit ---
+\section{Transparency and the spin residue}\label{sec:eit}
+
+\subsection{Which transition does the neutrino drive?}
+
+Use the time convention $\ee^{-\ii\om t}$, and write
+$\delta=\om-\om_v$. In a frame rotating with the control, let
+$d_v=-\delta-\ii a$ and $d_s=-(\delta-\Delta_c)-\ii b$, where
+$\delta=\Delta_c$ is two-photon resonance. A probe $F$ and a weak
+source $(w_v,w_s)$ drive two coherences according to
+\begin{equation}
+ \begin{pmatrix}d_v&C\\ C^*&d_s\end{pmatrix}
+ \begin{pmatrix}s_v\\s_s\end{pmatrix}
+ =\begin{pmatrix}F+w_v\\w_s\end{pmatrix}.
+ \label{eq:local}
+\end{equation}
+Here $C$ is the off-diagonal energy in the Hamiltonian. This is the
+linear, initially unexcited limit of the three-level equations
+\cite{Li,Finkelstein}. Write $G_{ij}$ for this inverse matrix and
+$G=G_{vv}$. The coordinate that radiates is
+\begin{equation}
+ s_v=\frac{d_s(F+w_v)-Cw_s}{d_v d_s-|C|^2}.
+ \label{eq:source}
+\end{equation}
+For the corresponding choice of phases and detunings this is the
+two-drive response in Eq.~(8) of the preprint by Li et al.
+\cite{Li}. At $b=0$, $\delta=\Delta_c$, and $C\ne0$, the response to
+both $F$ and $w_v$ vanishes. The medium cannot distinguish two
+forces on the same coherence. An independent drive on the second
+transition can give $s_v=w_s/C^*$ in this limit. At finite linewidths
+the corresponding constraint follows from
+\begin{align}
+ \Imat G&=a|G|^2+b|G_{vs}|^2,\nonumber\\
+ |G w_v+G_{vs}w_s|^2
+ &\le\Imat G\left(\frac{|w_v|^2}{a}+\frac{|w_s|^2}{b}\right)
+ \label{eq:cs}
+\end{align}
+for $a,b>0$. These identities follow by taking the imaginary part of
+the inverse matrix and applying Cauchy--Schwarz. An auxiliary transition
+with a very small $b$ is a genuine exception to inferring the entire
+weak response from optical transparency. Its weak matrix element
+must be supplied. In a traveling control field the two source terms
+address frequencies and momenta separated by the control four-vector.
+They interfere only if the final neutrino, field, and target records
+are indistinguishable. A large monochromatic amplitude alone does
+not fix the bandwidth or the integrated count.
+
+\begin{figure*}[t]
+ \centering\includegraphics[width=\textwidth]{transparency.pdf}
+ \caption{Two different questions about EIT. (a) For the retarded
+ rotating-frame response at $10\meV$, the solid curve gives
+ $\exp[-2\om L\,\Imat n]$ for $L=1\,\mathrm{mm}$, excluding
+ reflections. The dashed curve gives the local intensity from a
+ common bright source relative to its value without the control.
+ The dots mark the central phase match. (b) An independent auxiliary
+ source can have nearly unit integrated dark-state weight. In the
+ narrow-width limit its photon weight depends on competing losses,
+ as in \eqn{eq:darkport}. The dots mark the matched direction of
+ the $25\meV$ example in Appendix~\ref{app:side}. These panels
+ describe different sources and do not give multiplicative
+ efficiencies for the slab.}
+ \label{fig:trans}
+\end{figure*}
+
+Consider a neutrino exciting only the auxiliary level. Let
+the transition to the bright level absorb one control photon.
+At a common crossing the lossless dark mode has no bright
+component but its auxiliary weight, with the kinematic
+Jacobian, is $g^2/(g^2+2|C|^2)$. Its fraction radiating into the
+monitored channel is $k|C|^2/(k|C|^2+b g^2)$ in the limit of
+small widths with fixed ratios. The first quantity can approach
+one while the second approaches zero. Appendix~\ref{app:side}
+retains the momentum and energy of the control photon in an
+all-angle example. Making the auxiliary state lossless recovers
+almost the entire single-spin rate, with no factor of $T_c^2$.
+Figure~\ref{fig:trans}(b) illustrates this competition. If
+$y=|C|^2/g^2$ and $\epsilon=b/k>0$, the monitored weight of
+the central mode is $y/[(1+2y)(y+\epsilon)]$. Its maximum
+$(1+\sqrt{2\epsilon})^{-2}$ occurs at $y=\sqrt{\epsilon/2}$.
+This is an optimum for one matched mode in the narrow-width
+limit, independent of whether the necessary control is available.
+
+In using HZ Eq.~(27) a detuning convention matters. At
+$\Delta_c=0$, a literal substitution of the definitions following
+that equation gives the product $(a-\ii\delta)(b+\ii\delta)$.
+After adding $|C|^2$ the denominator has a pole at
+$\delta=\ii[\sqrt{(a+b)^2+4|C|^2}-(a-b)]/2$ for $C\ne0$.
+With the retarded convention of HZ Eq.~(26), both coherences must
+have the same sign of the probe frequency. We use \eqn{eq:local}.
+We draw no inference about the implementation used to make the
+published plots. The breakdown in \sect{sec:pole} already occurs
+without a control field.
+
+\subsection{Phase matching and mode normalization}
+
+To isolate a second issue, use a stationary, isotropic magnetic
+oscillator with $\epsilon=1$, relative permeability
+$\mu=1+\alpha G$, and refractive index $n=\sqrt{\mu}$. The force
+on the oscillator is proportional to the macroscopic $\bm H$.
+For $C=0$ we implement the susceptibility in HZ Eq.~(26)
+\cite{Supp} over the full frequency axis. For a controlled
+comparison at $\Delta_c=0$ we also consider the passive continuation
+\begin{equation}
+ G^{-1}=D_a-|C|^2/D_b,\qquad
+ D_j=\frac{\om_v^2-\om^2-2\ii j\om}{2\om_v}.
+ \label{eq:full}
+\end{equation}
+It agrees with the rotating-frame response near the positive line.
+This pair of coupled oscillators has positive restoring matrix for
+$2|C|<\om_v$. It models a single frequency channel. A pump that
+exchanges quanta with a bath or generates sidebands requires its own
+noise spectrum and boundary problem.
+
+In a uniform medium a spin source drives the field through the
+magnetization. Eliminating the field gives the transverse and
+longitudinal responses
+\begin{equation}
+ G_T=G\,\frac{q^2-\om^2}{q^2-\mu\om^2},\qquad
+ G_L=G/\mu .
+ \label{eq:bulk}
+\end{equation}
+For a lossless simple transverse crossing $q=m-\om=n\om$ with
+$n>0$ and $n_g=\dd(n\om)/\dd\om>0$, changing only the dispersion
+and local response in a vacuum emission calculation would give a
+weight per polarization
+\begin{equation}
+ W_{\rm loc}=\frac{\alpha q^2 G^2}{2\om}\frac{n_g}{1+n_g}.
+ \label{eq:Wloc}
+\end{equation}
+The factor $D_k=n_g/(1+n_g)$ approaches one even for arbitrarily
+slow light. The spin weight in the actual mixed mode is the negative
+residue of $G_T(m-\om,\om)$,
+\begin{align}
+ W_{\rm path}
+ &=\frac{\alpha\om G^2}{2n(1+n_g)}
+ =\frac{W_{\rm loc}}{n^3 n_g}.
+ \label{eq:Wpath}
+\end{align}
+Indeed the derivative of its denominator is $-2n\om(1+n_g)$,
+and the numerator at the crossing is $\alpha\om^2G^2$.
+The rate from this branch is $\B2 q^2 W_{\rm path}$ for two
+transverse spin components. The extra factor expresses the magnetic
+field per normalized polariton. In slow light much of one quantum's
+energy is stored in matter.
+
+The result is independent of using $\bm H$ or $\bm B$ if the local
+law is transformed too. The squared field normalization relative
+to the vacuum expression at the same $q,\om$ is $1/(\mu n n_g)$
+for $\bm H$ and $\mu/(n n_g)$ for $\bm B$
+\cite{Barnett}. The induction response uses $G_B=G/(1+\alpha G)$
+and gives the same \eqn{eq:Wpath}. Keeping the same bare $G$
+when replacing $\bm H$ by $\bm B$ would change the medium.
+These factors refer to this lossless constitutive law. In a lossy
+finite sample we use fields with outgoing boundary conditions.
+
+\begin{table}[!tbp]
+\caption{Slow transverse branch near $10\meV$ at zero damping.
+$D=d_0/d$. The control in the last row is specified in the text.
+$W_{\rm loc}$ is a diagnostic that retains a vacuum field per mode.
+All entries refer to a single crossing.}\label{tab:modes}
+\begin{ruledtabular}
+\begin{tabular}{rrrrr}
+$D$ & $\om-\om_v$ & $n_g$ & $W_{\rm loc}$ & $W_{\rm path}$\\
+\hline
+4 & $-6.76\,\mu\mathrm{eV}$ & $2.78\times10^3$ & $1.78\times10^5$ & $0.9989$\\
+250 & $-1.73\,\mathrm{neV}$ & $1.08\times10^7$ & $6.93\times10^8$ & $1.0000$\\
+$10^4$ & $-1.08\,\mathrm{peV}$ & $1.73\times10^{10}$ & $1.11\times10^{12}$ & $1.0000$\\
+4, EIT & $20.75\,\mathrm{peV}$ & $9.03\times10^8$ & $1.77\times10^5$ & $3.07\times10^{-6}$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Table~\ref{tab:modes} tests the separate $10\meV$ examples motivated
+by HZ p.~4 and Fig.~6 \cite{HZ,Supp}. As $d$ decreases the intersection
+approaches the bare line, $G$ increases, and $n_g$ increases in step.
+At $d=d_0/10^4$ the kinematic prescription with a bare vertex gives
+$0.0286\rateunit$ for one liter in the lossless limit under our
+normalization. The normalized branch gives
+$2.58\times10^{-14}\rateunit$. We do not reproduce the separate
+order-one rate on p.~4 of HZ from the specified inputs. This
+comparison makes no assumption about the unreported choices behind
+that number.
+
+For $d=d_0/4$, $b=a/1000$, and $|C|=d_0(0.02\eV^2)
+=1.1852\times10^{-8}\eV$, the central crossing of
+$\om\,\Real n=m-\om$ occurs at $\delta=20.75\,\mathrm{peV}$.
+The intensity attenuation length $1/(2\om\,\Imat n)$ is
+$3.31\,\mathrm{mm}$. At that same frequency the bright intensity
+relative to the bare line, $(a^2+\delta^2)|G|^2$, is
+$3.30\times10^{-11}$. In the lossless continuation the central
+branch has only $3.07\times10^{-6}$ of a unit of spin weight.
+A nearby branch at $\delta=-6.76\,\mu\mathrm{eV}$ carries $0.9989$.
+As \fig{fig:trans}(a) illustrates, the transparent branch can
+transmit a wave effectively while accepting
+little energy from a bright spin source. None of these $10\meV$
+numbers is a correction factor for the $25\meV$ example.
+
+
+% --- slab ---
+\section{Flux through an open slab}\label{sec:slab}
+
+\subsection{One boundary problem for both rates}
+
+Consider a laterally infinite slab $0<z<L$ surrounded by vacuum,
+with the isotropic spin and moment specified in \sect{sec:cal}.
+We calculate a rate per unit area and multiply by $V/L$. This
+prescription fixes the number of spins and neglects lateral edges.
+The primary example uses $\om_v=Q$, $d=d_0$, and $C=0$ in
+\eqn{eq:full}. Loss in this linear model is a passive sink.
+The model resolves the coherent outgoing signal and the inclusive
+response. The latter also bounds any recovery of delayed photons
+with at most one event per conversion.
+
+At rest $q=m-\om$. By reflection symmetry average the cosine $c$ of
+$\vq$ to the normal over $[0,1]$. Write
+\begin{align}
+ p_z&=qc,& \beta&=q\sqrt{1-c^2},\nonumber\\
+ k_0&=\sqrt{\om^2-\beta^2},& K&=\sqrt{\mu\om^2-\beta^2}.
+ \label{eq:kz}
+\end{align}
+We take outgoing or decaying roots. For each unit Cartesian source
+$\bm f_j=\bm e_j\ee^{\ii(\beta x+p_z z)}$, the magnetic amplitudes obey
+\begin{equation}
+ \bm s_j=G(\bm f_j+\sqrt{\alpha}\bm H_j),\qquad
+ \bm B_j=\bm H_j+\sqrt{\alpha}\bm s_j .
+ \label{eq:medium}
+\end{equation}
+The other constitutive equation is $\bm D_{\rm em}=\bm E$.
+Only outgoing waves are present in vacuum. Define
+\begin{align}
+ Y&=\frac1L\sum_j\int_0^L\bm f_j^\dagger\bm s_j\,\dd z,\nonumber\\
+ \R_{\rm all}&=\frac{\B1}{\pi}\int_0^1\dd c\int_0^m\dd\om\,q^2\Imat Y .
+ \label{eq:Y}
+\end{align}
+The positive absorption spectrum used here is justified for the
+ground-state oscillator in \sect{sec:mx}. The work done by the
+source has two positive contributions,
+\begin{align}
+ \Imat Y&=\Phi_\gamma+
+ \frac{-\Imat G^{-1}}{L}\sum_j\int_0^L|\bm s_j|^2\dd z,\nonumber\\
+ \Phi_\gamma&=\frac{\Real k_0}{\om^2L}
+ \sum_{j,\lambda,\pm}|A^{\rm out}_{j\lambda\pm}|^2 .
+ \label{eq:flux}
+\end{align}
+The outgoing amplitudes are $H_y$ and $E_y$ on the two faces.
+Equation~\eqref{eq:flux} follows by inserting \eqn{eq:medium}
+in the time-averaged Poynting theorem. The photon rate is
+\eqn{eq:Y} with $\Imat Y$ replaced by $\Phi_\gamma$. For
+$\beta>\om$ there is no propagating vacuum channel.
+
+A second calculation uses reciprocity \cite{Schulz}. Let
+$\bm H^{\rm in}_{\lambda\pm}(z)$ denote the field inside the slab
+from a unit incident vacuum wave with parallel momentum $-\beta$,
+after removing its lateral phase. Define
+$\bm U_{\lambda\pm}=L^{-1}\int_0^L\ee^{\ii p_z z}
+\bm H^{\rm in}_{\lambda\pm}(z)\dd z$. For real $k_0>0$,
+\begin{equation}
+ \Phi_\gamma=
+ \frac{\om^2\alpha L|G|^2}{4k_0}
+ \sum_{\lambda,\pm}\|\bm U_{\lambda\pm}\|^2 .
+ \label{eq:reciprocal}
+\end{equation}
+This includes multiple internal reflections, evanescent fields
+inside the material, both polarizations and both faces.
+Appendix~\ref{app:open} derives the normalization. In particular
+there is no vacuum photon density of states inserted inside the
+material and no escape width to tune.
+
+\subsection{How the thickness enters}
+
+To get the leading radiative coefficient, use vacuum waves in
+$\bm U$ while retaining the source factor $\alpha |G|^2$.
+With $\sinc t=\sin t/t$ and
+$\mathcal H(t)=\int_t^\infty\sinc^2 z\,\dd z/z$, this gives
+\begin{align}
+ \R_{\rm B,L}
+ &=\frac{\B2\alpha L}{4\pi}\int_0^m
+ q\om^2|G|^2 \mathcal F_L(\om)\,\dd\om ,\nonumber\\
+ \mathcal F_L(\om)&=\mathcal H(|\om-Q|L)-\mathcal H(QL) .
+ \label{eq:bornL}
+\end{align}
+For fixed linewidth and $L\to\infty$,
+$L\mathcal F_L\to\pi\delta(\om-Q)$, recovering
+\eqn{eq:HZ} with $f_\theta=1$. At fixed $QL$ and $aL\ll1$ the
+same integral yields
+\begin{align}
+ \frac{\R_{\rm B,L}}{\R_{\rm B,\infty}}
+ &=aL\left[\ln\frac1{2aL}+\frac32-\gamma_{\rm E}
+ -\mathcal H(QL)+o(1)\right],
+ \label{eq:thin}
+\end{align}
+for $C=0$. Here $\gamma_{\rm E}$ is Euler's constant.
+The length $1/a$ is about $6.0\,\mathrm{km}$, compared with
+$L=1\,\mathrm{mm}$. The momentum uncertainty of the shape factor
+samples the area of the narrow resonance. Replacing that shape
+factor by a three-dimensional delta function instead samples its
+height. Grazing directions supply the logarithm in this infinite
+plate. A finite rectangular sample cuts it off
+(Appendix~\ref{app:open}).
+
+\begin{figure*}[t]
+ \centering\includegraphics[width=\textwidth]{slab.pdf}
+ \caption{What is counted in the slab. The outgoing waves have the
+ same tangential momentum as the spin source. Within the vacuum light
+ cone a subspace of longitudinal sources couples to no exterior
+ field. The decomposition at right uses independent calculations of
+ the inclusive spectrum and the power in propagating waves. Numbers
+ are in $10^{-16}\rateunit$ for the $25\meV$ example without a control.
+ The small residual within the open sector is below the precision
+ shown.}\label{fig:slab}
+\end{figure*}
+
+\subsection{A comparison with the same photon observable}
+
+The first three rows of Table~\ref{tab:rate} count photons
+emitted to either side, summed over all energies, angles and
+polarizations. The first row takes the bulk limit at fixed density,
+normalized to the same $N$. The next two have identical boundaries.
+We check the positive real-frequency integral in the third row
+against the work done by the source.
+
+\begin{table}[!tbp]
+\caption{Rates for a stationary parent, $25\meV$, $C=0$. The
+second and third rows use the same $1$-mm slab. The last row
+includes every excitation of that slab.}\label{tab:rate}
+\begin{ruledtabular}
+\begin{tabular}{lr}
+Calculation & Rate $(\mathrm{yr}^{-1})$\\
+\hline
+Photon, bulk Born limit & $3.7807$\\
+Photon, slab Born coefficient & $9.9856\times10^{-6}$\\
+Photon, full slab & $2.496\times10^{-16}$\\
+Inclusive, full slab & $5.6194\times10^{-16}$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The change from the first to the second row amounts to $5.58$
+decades. Solving for the field at the same thickness accounts for
+another $10.60$ decades. The ratio of the first and third rows is
+$1.51\times10^{16}$. This partition depends on the order of comparison.
+For example, changing the dispersion changes the phase mismatch
+itself. The two steps cannot be used as independent attenuation
+factors for another sample. Figure~\ref{fig:mix}(c) shows how the
+three calculations depart as $T_c$ is increased.
+
+The final row identifies where the discrepancy arises.
+About $44\%$ of all conversions in this model produce an outgoing
+photon. Even recovering the rest could give a factor of only
+$2.25$. As shown in \fig{fig:slab}, $1.480\times10^{-16}\rateunit$
+is outside the vacuum light cone. Inside it an additional
+$1.644\times10^{-16}\rateunit$ projects onto longitudinal
+gradients with zero boundary potential. This part has $\bm B=\bm E=0$
+and carries no surface flux. The total rate is already small at
+production. Absorbing an initially large photon flux in transit
+would give a very different inclusive rate.
+
+\subsection{Introducing feedback before the surfaces}
+
+Now reverse the order. Keep the medium infinite and count
+\emph{all} conversions. For the same isotropic oscillator put
+$y=\om/Q$, $\lambda=\alpha/Q$, $g_*^2=\alpha Q/2$, and measure
+rates in units of $\B1 Q^2$. The bulk Born photon rate in these
+units is simply $(g_*/a)^2=1.87\times10^{16}$. To compute the
+available strength after mixing, take $a\to0^+$ in \eqn{eq:bulk}.
+At $q=m-\om$ the transverse propagator becomes
+\begin{equation}
+ QG_T=\frac{4(1-y)}{2(1-y)^2(1+y)-\lambda y^2}.
+ \label{eq:cubic}
+\end{equation}
+The response vanishes at the old resonance. The cubic
+has a negative root and two positive roots $y_\pm$ in $(0,2)$
+for $0<\lambda<3/2$. Differentiation at either positive root
+gives the spin weight $Z_\pm=2y_\pm/(y_\pm^2+y_\pm+2)$.
+The longitudinal pole is $y_L=\sqrt{1+2\lambda}$. Consequently
+\begin{align}
+ \frac{\R_{\rm all,bulk}}{\B1 Q^2}
+ &=2\sum_{j=\pm}(2-y_j)^2 Z_j+\frac{(2-y_L)^2}{y_L}
+ \nonumber\\
+ &=2.7864\qquad\text{at the reference point}.
+ \label{eq:bulkall}
+\end{align}
+The two transverse energies are $22.10$ and $28.51\meV$ with
+weights $0.4823$ and $0.5136$ per polarization. The longitudinal
+energy is $26.57\meV$. Direct integration with the reference
+damping gives $5.61929\times10^{-16}\rateunit$, unchanged to the
+precision shown from \eqn{eq:bulkall}. The slab changes this
+inclusive number by only $0.0026\%$.
+
+Thus even in the bulk the proposed leading photon rate exceeds
+the total number of available conversions in the same oscillator
+model by $6.73\times10^{15}$. There is no further thickness
+penalty of $5.58$ decades to apply to \eqn{eq:bulkall}. That
+penalty measured the sensitivity of the \emph{bare} line to a
+finite momentum resolution. The split modes sample an entirely
+different energy scale.
+
+\subsection{Sensitivity to the example inputs}
+
+The incident momentum spread can also change which excitations
+radiate. Using the isotropic relic distribution in \eqn{eq:fd}
+we obtain about $2.54\times10^{-16}\rateunit$ through the two
+faces, out of $5.69\times10^{-16}\rateunit$ conversions. The
+photon rate increases by less than $2\%$. Appendices~\ref{app:norm}
+and \ref{app:move} give the averaging procedure. This small change
+is specific to the integrated spectrum in the mixed regime.
+
+For a spin-only electron with magnetic moment operator
+$-e\bm\sigma/(2m_e)$, the same singlet example has $d=d_0/2$
+per Cartesian transition. Holding every other input fixed gives
+$0.945\rateunit$ at bulk Born order and
+$3.00\times10^{-16}\rateunit$ through the slab faces. At $d=d_0/4$
+the respective rates are $0.236\rateunit$ and
+$3.32\times10^{-16}\rateunit$. The bare rate scales as $d^2$.
+At these couplings the outgoing fraction and the mode energies
+also change with $d$, and the discrepancy survives the change in
+magnetic normalization.
+
+Adding the coupling $C$ of the $10\meV$ example to the
+\emph{separate} $25\meV$ oscillator in \eqn{eq:full} leaves the
+last two rows unchanged at the precision shown. This test is
+limited to the stationary continuation. In a restricted band feedback
+can even increase emission. For the $10\meV$, $d=d_0/4$ controlled
+example, the two faces receive $7.36\times10^{-23}\rateunit$
+within $60\,\mathrm{peV}$ of the line, compared with
+$2.17\times10^{-23}\rateunit$ from its vacuum-wave coefficient
+with the same local $G$. A universal pointwise suppression rule
+would fail this check.
+
+
+% --- finite ---
+\section{A bound without an optical model}\label{sec:finite}
+
+Do the small rates depend on how a photon propagates in the model?
+We now dispense with Maxwell's equations and bound all conversions.
+The local spin-transition operators acting on a ground product
+give mutually orthogonal vectors at different sites.
+Subsequent evolution can direct radiation into a common mode.
+It cannot make the integrated overlap with that mode arbitrarily
+large. The complication is that each outgoing neutrino momentum
+selects a different spin wave.
+
+\subsection{Equal-time hypothesis}
+
+Let $O_{ji}$ be a local transition at position $\vx_j$, for Cartesian
+component $i$. The unitary $U_0(t)$ contains all evolution in the
+absence of the weak vertex, including reservoirs, controls and readout.
+Purify the initial state to $\ket{G_0}$ if necessary. For an observation
+time $\tau$ let the columns of $X(t)$ be
+$U_0^\dagger(t)O_{ji}U_0(t)\ket{G_0}$. Define
+\begin{align}
+ F(\om)&=\frac1{\sqrt{2\pi\tau}}\int_0^\tau
+ \ee^{-\ii\om t}X(t)\,\dd t ,\nonumber\\
+ B_{\vq}&=N^{-1/2}(\ee^{\ii\vq\cdot\vx_j})_j\otimes\Id_3,\qquad
+ S=B_{\vq}^\dagger F^\dagger F B_{\vq}.
+ \label{eq:amplitude}
+\end{align}
+Assume a pointlike vertex on the relevant momentum scale and an
+equal-time bound with $A_j\succeq0$,
+\begin{align}
+ \frac1\tau\int_0^\tau X^\dagger X\,\dd t
+ &\preceq\kappa A_\oplus,\qquad A_\oplus=\bigoplus_j A_j,\nonumber\\
+ A&=N^{-1}\sum_j A_j,\qquad \calS=\trace A>0.
+ \label{eq:gram}
+\end{align}
+For the selected off-diagonal Pauli transition
+\begin{equation}
+ O_{ji}=\sum_{\lambda\perp g}
+ \langle\lambda|\sigma_i|g\rangle_j\ket{\lambda_j}\bra{g_j},
+ \label{eq:spin}
+\end{equation}
+$\kappa=1$ with the local Gram matrices if the ground product is
+preserved. The control may be time dependent and mix two unoccupied
+levels. Completeness gives $\trace A_j\le3$ for one electron.
+One pure spin flip has trace two. Padding each $A_j$ by a positive
+matrix to trace three gives a conservative common normalization.
+
+A product state alone does not suffice. For
+$(\ket g+\ket v)^{\otimes N}/2^{N/2}$ and $\ket v\bra g$ the Gram
+matrix has diagonal $1/2$, off-diagonal $1/4$, and norm $(N+1)/4$.
+The hypothesis must also be checked for a dressed ground state,
+an elastic diagonal moment, many electrons per center, or a target
+with long-range correlations. This is where collective preparation
+can change the bound.
+
+Choose the centroid with weights $\trace A_j$ as origin and put
+\begin{equation}
+ \sigma^2=\frac{\sum_j\trace(A_j)|\vx_j|^2}{3N\calS}.
+ \label{eq:size}
+\end{equation}
+
+\res{Theorem 1}For every finite $\tau$ satisfying
+\eqref{eq:amplitude} and \eqref{eq:gram}, the rate integral obeys
+\begin{align}
+ I(\vp)&\le\kappa\left[\rd^2+
+ \int_{\rd}^R s\left(1+\sqrt{1+\sigma^2s^2}\right)\dd s\right]
+ \nonumber\\
+ &\le\kappa(R^2+\sigma\vol).
+ \label{eq:fixed}
+\end{align}
+For an isotropic incident direction at fixed $p$ and the same target,
+\begin{equation}
+ \av{I(p\va)}_{\va}\le
+ \kappa\left[R^2+\vol\min\{\sigma,1/p\}\right].
+ \label{eq:iso}
+\end{equation}
+Use $1/p=\infty$ at $p=0$. The bounds hold for the upper limit of
+the integrated rates if their hypotheses hold uniformly in $\tau$.
+
+\subsection{Proof}
+
+Fourier isometry gives $\int_{\mathbb R} F^\dagger F\dd\om
+\preceq\kappa A_\oplus$. On the support of $A_\oplus$ define the positive measure
+\begin{equation}
+ \dd M=\kappa^{-1}A_\oplus^{-1/2} F^\dagger F
+ A_\oplus^{-1/2}\,\dd\om,\qquad \int\dd M\preceq\Id .
+ \label{eq:measure}
+\end{equation}
+The null space of $A_\oplus$ has zero amplitude almost everywhere.
+For fixed incident and outgoing directions set
+\begin{equation}
+ U(s)=s A_\oplus^{1/2} B_{\vp-s\vb}\D^{1/2},\qquad
+ K(s)=U(s)U(s)^\dagger .
+ \label{eq:kernel}
+\end{equation}
+The contribution for this $\vb$ in \eqn{eq:I} is the integral of
+$\kappa\trace[\dd M\,K(E-\om)]/\calS$ on the allowed interval.
+It is bounded by $\kappa\trace Z/\calS$ for any $Z$ dominating all
+the $K(s)$ there. Such a majorant is
+\begin{equation}
+ Z=K(\rd)+\int_{\rd}^R [K'(s)]_+\,\dd s ,
+ \label{eq:major}
+\end{equation}
+where $[\,\cdot\,]_+$ denotes the positive spectral part.
+Using $2[X]_+=X+|X|$ gives half the integral of the absolute
+matrix derivative including the two endpoint jumps upon extension
+by zero. The pure-state construction and rank-two trace estimate in
+Appendix~E of G\'orecki et al. \cite{Gorecki2025Information}
+give the same bound upon vectorization and partial trace. This
+step follows from the fundamental theorem of calculus and requires
+no commutativity. It controls the changing phase along the trajectory.
+
+Let $y=\operatorname{vec}U$. The partial trace taking $yy^\dagger$
+to $K$ cannot increase the trace of the positive part of a Hermitian
+matrix, by $\trace T_+=\max_{0\preceq P\preceq\Id}\trace(PT)$.
+The derivative of $yy^\dagger$ has rank at most two. Put
+\begin{align}
+ m_{\vb}&=\trace(\D A),&
+ h_{\vb}&=\frac1N\sum_j\trace(\D A_j)(\vb\cdot\vx_j)^2 .
+ \nonumber
+\end{align}
+The positive eigenvalue calculation gives
+\begin{align}
+ \trace[K']_+&\le\Real(y^\dagger y')+
+ \sqrt{\|y\|^2\|y'\|^2-[\Imat(y^\dagger y')]^2}
+ \nonumber\\
+ &\le s m_{\vb}+s\sqrt{m_{\vb}(m_{\vb}+s^2 h_{\vb})}.
+ \label{eq:rank}
+\end{align}
+Here $\|y\|^2=s^2m_{\vb}$ and differentiating a site phase
+brings down $-\ii\vb\cdot\vx_j$. Since $\D-\Id$ is odd in
+$\vb$, the angular means of $m_{\vb}$ and $h_{\vb}$ are
+$\calS$ and $\calS\sigma^2$. Apply Cauchy--Schwarz to the last
+square root, then $\sqrt{1+t^2}\le1+t$ for $t\ge0$. This proves
+\eqn{eq:fixed}. For \eqn{eq:iso} one may also average over
+$\va$ at fixed $\vq$. This trades the incident polar angle for
+frequency and gives the $1/p$ alternative. Appendix~\ref{app:iso}
+proves it including the moving angular boundary. \QED
+
+In a window of width $\delta\om$, $\vol\le R^2\delta\om$.
+A flat line just inside the lower edge approaches the leading
+$R^2$ term when the observation time is taken long first.
+Over a broad interval, Fourier isometry at each fixed $\vq$
+alone would be insufficient. Appendix~\ref{app:limits} gives an
+explicit example.
+
+
+% --- passive ---
+\section{A bound along a lightlike path}\label{sec:mx}
+
+A local stationary model permits a stronger statement. Its positive
+spectral measure can be bounded directly on the trajectory in
+\eqn{eq:ray}, before any angular integration. We give the assumptions
+because an optical susceptibility by itself does not determine the
+number of target excitations.
+
+\subsection{Response and ground-state spectrum}
+
+On the full electric and magnetic field space, including longitudinal
+components, let
+\begin{equation}
+ \M=\A(-\ii\nabla),\qquad
+ \A(\bm t)=
+ \begin{pmatrix}0&-\bm t\times\\ \bm t\times&0\end{pmatrix}.
+ \label{eq:maxwell}
+\end{equation}
+Use a self-adjoint domain preserved by plane-wave multiplication as in
+free space or a perfectly conducting cavity. The material occupies a
+bounded region. Its frequencies $\Omega$, damping $\Gamma$, and
+coupling $V$ to the fields are bounded local operators, with
+$\Omega\succeq\Omega_{\min}\Id>0$ and $\Gamma\succeq0$.
+They may vary in space or mix several local coordinates.
+Let $P$ project onto the first material block of
+\begin{equation}
+ H=\begin{pmatrix}
+ -\ii\Gamma&\Omega&V^\dagger\\
+ \Omega&0&0\\
+ V&0&\M
+ \end{pmatrix}.
+ \label{eq:H}
+\end{equation}
+For $\Imat z>0$ the forced coordinate $x$ and field $F$ satisfy
+\begin{align}
+ (\Omega^2-z^2-\ii z\Gamma)x&=f+V^\dagger F,\nonumber\\
+ (\M-z)F&=zVx,\qquad
+ zx=P(H-z)^{-1}P^\dagger f .
+ \label{eq:second}
+\end{align}
+This linearization keeps both frequency signs. For example
+\eqn{eq:medium} at $C=0$ uses a magnetic coupling
+$\sqrt{2\om_v\alpha}$ and $\bm s=\sqrt{2\om_v}\,x$.
+In \eqn{eq:full} the two diagonal entries of $\Omega^2$ are
+$\om_v^2$ and the off-diagonal entry is $2\om_v C$ with its
+conjugate.
+
+For $\WT_{\vq}=\ee^{\ii\vq\cdot\vx}\WT$ let $\WT$ map the three spin
+components into matter with the normalization per center. Assume
+the spin force is conjugate to the measured coordinate and that
+its positive-energy spectrum is
+\begin{align}
+ S(\vq,\om)&=\frac{\WT_{\vq}^\dagger\Imat[P(H-\om-\ii0)^{-1}
+ P^\dagger]\WT_{\vq}}{\pi\om},\quad \om>0,\nonumber\\
+ A&=\tfrac12\WT^\dagger\Omega^{-1}\WT,\qquad
+ \calS=\trace A .
+ \label{eq:spec}
+\end{align}
+Here $\Imat L=(L-L^\dagger)/(2\ii)$, and the boundary value denotes
+a measure. This is the zero-temperature absorption relation for a
+linear coordinate with the passive reservoirs in their ground state
+\cite{Kubo}. The normalization equals the undamped, field-decoupled
+positive weight for the specified $\Omega$. For instance
+$\WT=\sqrt{2\Omega}\,U$ gives $A=U^\dagger U$. The force can address
+different coordinates from the optical field.
+
+\res{Theorem 2}Under \eqref{eq:H}--\eqref{eq:spec}, for a bounded
+body, real $\vk$, and $|\vb|\le1$,
+\begin{equation}
+ \int_{0^+}^\infty S(\vk+\om\vb,\om)\,\dd\om\preceq A .
+ \label{eq:tilt}
+\end{equation}
+For the massless daughter this implies
+\begin{equation}
+ I(\vp)\le R^2,\qquad
+ \R_{[\ell,h]}\le\base\av{(1+v)R^2}_{\vp}.
+ \label{eq:strong}
+\end{equation}
+There is no elastic atom in this coordinate spectrum. We give the
+planar and homogeneous extensions below.
+
+\subsection{Proof by integration on the imaginary axis}
+
+Let $U_s=\exp(\ii s\vb\cdot\vx)$ on all blocks. For real $s$,
+locality gives
+\begin{equation}
+ U_s^{-1}(H-z)U_s=H-z+sJ,\quad
+ J=\operatorname{diag}(0,0,\A(\vb)).
+ \label{eq:phase}
+\end{equation}
+After inversion and compression by $P$, the left side is entire in
+$s$ because the material support is bounded. On the right the inverse
+is analytic for $|\Imat s|<\Imat z$, by $\|J\|\le1$ and the
+dissipative resolvent estimate $\|(H-z)^{-1}\|\le1/\Imat z$.
+The compressed expressions agree throughout this strip. Continue the
+left side to $s=z$ and call the result $\Y(z)$. Thus
+\begin{align}
+ \Y(z)&=\lim_{\rho\uparrow1}P(H-zD_\rho)^{-1}P^\dagger,\nonumber\\
+ D_\rho&=\Id-\rho J,\qquad 0<\rho<1 .
+ \label{eq:conjugate}
+\end{align}
+This uses no inverse of the possibly singular $D_1$. Positivity
+of $D_\rho$ implies $\Imat\Y(z)\succeq0$. On a compact real
+frequency interval the phase multipliers approach adjoints of
+each other smoothly. Multiplying the resolvent boundary distribution
+by them therefore gives the spectral measure on the real trajectory,
+including any point masses.
+
+Set $(x_1,x_2,F_1)=(H-\ii tD_\rho)^{-1}P^\dagger h$ for $t>0$.
+Since $x_2=\Omega x_1/(\ii t)$, dissipativity gives
+\begin{equation}
+ \Imat\langle h,x_1\rangle\ge
+ \langle x_1,(t\Id+\Omega^2/t)x_1\rangle .
+ \label{eq:energy}
+\end{equation}
+Weighted Cauchy--Schwarz with the same positive operator gives,
+after taking $\rho\uparrow1$,
+\begin{equation}
+ 0\preceq\frac{\Imat\Y(\ii t)}{t}
+ \preceq(t^2\Id+\Omega^2)^{-1}.
+ \label{eq:imag}
+\end{equation}
+Equation~\eqref{eq:energy} also implies $\|\Y(\ii t)\|\le1/t$
+at infinity and $\|\Y(\ii t)\|\le t/\Omega_{\min}^2$ near zero.
+
+Apply the Herglotz representation to quadratic forms and polarize
+\cite{Gesztesy,Bernland,Welters}. The large-$t$ bound on
+$t\Imat\Y(\ii t)$ gives a finite positive measure and the decay
+of $\Y$ removes the affine terms,
+\begin{equation}
+ \Y(z)=\int_{\mathbb R}\frac{\dd N(\lambda)}{\lambda-z},
+ \qquad \int\dd N\preceq\Id .
+ \label{eq:measure2}
+\end{equation}
+The small-$t$ bound in \eqn{eq:imag} gives
+$\int\lambda^{-2}\dd N\preceq\Omega^{-2}$ by monotone convergence.
+There is no atom at zero. The inverse first moment is absolutely
+integrable on each vector, and $\Y(\ii t)\to0$ implies
+$\int\lambda^{-1}\dd N=0$. Hence
+\begin{align}
+ \int_{\lambda>0}\frac{\dd N(\lambda)}{\lambda}
+ &=\frac12\int_{\mathbb R}\frac{\dd N(\lambda)}{|\lambda|}
+ =\frac1\pi\int_0^\infty\frac{\Imat\Y(\ii t)}{t}\dd t\nonumber\\
+ &\preceq\frac12\Omega^{-1}.
+ \label{eq:half}
+\end{align}
+The equality uses the positive integral of
+$(\lambda^2+t^2)^{-1}$. It does not require the two signed spectra
+to be mirror images. Related scalar moment bounds occur in the study of
+dielectric spectral weights \cite{Onishi2025Weight}. Sandwiching between $\WT_{\vk}$ vectors removes
+the remaining phase on the right by locality. This proves
+\eqn{eq:tilt}. In \eqn{eq:I} use $r^2\le R^2$, $\dd r=-\dd\om$,
+positivity, and $\av{\D}_{\vb}=\Id$ to obtain \eqn{eq:strong}. \QED
+
+\subsection{Planar and bulk limits}
+
+For a stratified medium Fourier transform in the plane. Use
+$\vk_\parallel+z\vb_\parallel$ in the Maxwell operator and conjugate
+only the normal coordinate by $\exp(\ii s b_z z_{\rm pos})$,
+where $z_{\rm pos}$ is position. The initial inverse exists for
+$|\vb_\parallel|<1$. Continuation to $s=\rho z$ now uses
+$|\vb_\parallel|^2+\rho^2 b_z^2<1$. The material has bounded
+normal support, so the same compression and imaginary-axis proof
+apply per unit area. Exactly grazing directions are unnecessary
+for the angular integrals. This continuation also permits the
+contour integration of the inclusive slab response.
+
+For a homogeneous bulk replace $\M$ by $\A(\vk)$ in the pencil
+$H(\vk)-zD_1$. At $|\vb|=1$ its compression to $\ker D_1$ is
+$(\vk\cdot\vb)\Id$. Indeed this subspace consists of fields
+$(\bm E,\vb\times\bm E)$ with $\vb\cdot\bm E=0$.
+For the physical offset $\vk\cdot\vb=\vp\cdot\vb-E<0$. A Schur
+complement eliminates the null space, adds only a Hermitian term,
+and leaves the second material equation unchanged. The previous
+proof applies. At a simple undamped intersection with normalized
+mode $u_j$ the inverse Jacobian is
+\begin{equation}
+ [1-\vb\cdot\nabla_{\vq}\om_j]^{-1}
+ =\langle u_j,D_1 u_j\rangle^{-1}.
+ \label{eq:jac}
+\end{equation}
+It is positive by the null-space test. In a degenerate eigenspace use
+the restriction of $D_1$. These are the moving pole weights already
+encountered in \eqn{eq:Wpath}.
+
+For a single uncoupled undamped oscillator
+$\Y(z)=z/(\Omega_0^2-z^2)$, and equality holds in \eqn{eq:half}.
+An occupied oscillator shows why \eqn{eq:spec} is indispensable.
+In number state $n$ the positive absorption weight is
+$(n+1)/(2\Omega_0)$ and the negative emission weight has magnitude
+$n/(2\Omega_0)$. The commutator response is unchanged. Even $n=1$
+would double the claimed ceiling if inferred from the susceptibility
+alone.
+
+\subsection{A target in thermal equilibrium}
+
+For a linear oscillator system in global thermal equilibrium,
+including the reservoirs and radiation, detailed balance supplies
+the missing information \cite{Clerk}. Define $\Theta=k_{\rm B}T$
+for the \emph{target} and write $S_0$ for the response measure
+in \eqn{eq:spec} at the given oscillator parameters. On the
+positive axis $S_\Theta=S_0/(1-\ee^{-\om/\Theta})$. Since
+$(1-\ee^{-x})^{-1}\le1+1/x$ for $x>0$, the inverse-square
+moment in the proof gives
+\begin{align}
+ \int_{0^+}^\infty S_\Theta(\vk+\om\vb,\om)\,\dd\om
+ &\preceq A+\Theta \WT^\dagger\Omega^{-2}\WT \nonumber\\
+ &\preceq (1+2\Theta/\Omega_{\min}) A.
+ \label{eq:KMS}
+\end{align}
+Thus the positive-loss ceiling in \eqn{eq:strong} may be multiplied
+by this last factor. For $T=1\,\mathrm K$ and
+$\Omega_{\min}=25\meV$ it is $1.0069$. This is a conservative
+bound even for a spectrum extending to zero. It does not limit
+background counts, negative energy transfers or a pumped state
+outside thermal equilibrium.
+
+
+% --- end ---
+\clearpage
+\section{Implications for the proposed rate}\label{sec:discussion}
+
+\begin{table}[!htbp]
+\caption{Upper bounds on independent conversions per year for the
+inputs in Table~\ref{tab:input}. The finite target has $\kappa=1$
+and $\calS=3$. The oscillator uses $\calS=3$ in \eqn{eq:spec}.
+The narrow cut is $|\om-Q|\le60\,\mathrm{peV}$. Each entry applies
+on its own under the indicated assumptions.}\label{tab:limits}
+\begin{ruledtabular}
+\begin{tabular}{lcc}
+Model and ensemble & All losses & Narrow cut\\
+\hline
+Finite, rest & $9.64\times10^{-12}$ & $6.05\times10^{-16}$\\
+Finite, relic & $1.13\times10^{-13}$ & $6.12\times10^{-16}$\\
+Oscillator, rest & $2.42\times10^{-15}$ & $6.05\times10^{-16}$\\
+Oscillator, relic & $2.45\times10^{-15}$ & $6.12\times10^{-16}$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Table~\ref{tab:limits} evaluates the two theorems with all
+nonnegative energy losses or a narrow cut. For a uniform box
+$\sigma=\sqrt{\sum_i L_i^2}/6=4.714\,\mathrm{cm}$.
+For the isotropic relic ensemble we use the decoupled momentum
+distribution
+\begin{equation}
+ \dd P=\frac{x^2\,\dd x}{(3/2)\zeta(3)(\ee^x+1)},\qquad
+ x=p/(k_{\rm B}T_\nu).
+ \label{eq:fd}
+\end{equation}
+At rest even the weaker finite-target bound is smaller than
+$8\rateunit$ by a factor of $8.30\times10^{11}$.
+For the relic distribution the finite and passive bounds are smaller
+by $7.10\times10^{13}$ and $3.27\times10^{15}$, respectively.
+These are minimum discrepancies under different hypotheses. They
+are distinct from the ratio between two photon calculations in
+Table~\ref{tab:rate}. In particular the first bound does not require
+the magnetic constitutive law, a Markov approximation, or a
+stationary control field.
+The $1/p$ alternative in \eqn{eq:iso} is independent of shape.
+With the same density, initial state and relic distribution, it
+gives $2.82\times10^{-12}\rateunit$ for one liter and
+$1.41\times10^{-8}\rateunit$ for the $5\,\mathrm m^3$ volume
+of HZ Eq.~(7), irrespective of the coherence time.
+
+Three types of evidence could change the application. First, a
+prepared ensemble might carry a large collective correlation before
+the weak interaction. At fixed geometry and normalization reaching
+$8\rateunit$ in the relic ensemble would require
+$\kappa\gtrsim7.1\times10^{13}$ if only the correlation bound is
+relaxed. It would also require that strength at the appropriate
+momenta and energies. Second, a control could allow the neutrino
+to gain energy, or couple a different spin operator into a useful
+sideband. Its frequency, momentum, and matrix element must then
+enter the rate. Driving only the two initially vacant levels still
+preserves the premise of Theorem~1 for positive losses. Third,
+one conversion could trigger a burst of photons. The gain and the
+false-trigger distribution would then be detector properties,
+independent of the number of converted neutrinos.
+
+\section{Conclusions}\label{sec:conclude}
+
+The ideal $T_c^2$ scaling of the bulk vacuum calculation is
+recoverable as a leading emission coefficient. It requires both a
+phase match sharper than the spin line and an expansion in
+light--matter mixing that remains controlled on that line. At the
+reference point neither condition survives the slab calculation.
+Finite thickness averages over the narrow pole. Repeated radiation
+and reabsorption then move the poles and determine their spin
+residues. In the example the two effects together separate the bulk
+Born estimate from the outgoing flux by sixteen decades. Most of
+this discrepancy would persist if every conversion were recorded.
+
+EIT changes transmission, the source, and the normalization of a
+propagating quantum. In the shared-transition problem the bright
+source vanishes at ideal transparency. An independent auxiliary
+source can evade that zero. The finite-target and passive spectral
+bounds identify what must still be checked before assigning a large
+integrated event rate to such a mechanism. They leave open detection
+strategies with other initial correlations, vertices, and energy
+budgets.
+
+\section*{Data availability}
+The calculation uses no experimental data. The accompanying
+reproduction package contains the input constants, numerical
+integration and verification programs, machine-readable tables,
+and figure sources. All model definitions and analytic reductions
+are given here.
+
+\section*{Provenance and publication}
+The byline is a project pseudonym. The human directing this
+project selected the research question and
+requested the analysis and its revision. Codex (GPT-6), an AI system,
+generated the derivations, numerical code, figures, literature comparisons
+and text. The checks reported here test internal consistency.
+The GitHub account \texttt{@lezhi858-hub} is the publisher only.
+Publication does not imply independent scientific validation by
+the publisher or endorsement by OpenAI.
+
+\appendix
+
+% --- normal ---
+\section{Spin and phase space}\label{app:norm}
+
+For the massless daughter the neutrino current is, up to a common
+phase, $-\sqrt{2(1+v)}\,\xi_{\vb}^\dagger\bm\sigma\xi_{\va}$ with
+$\xi_{\va}\xi_{\va}^\dagger=(\Id-\bm\sigma\cdot\va)/2$.
+The antineutrino reverses the spinor order. The equal mixture cancels
+the imaginary antisymmetric term, leaving \eqn{eq:D}. With plane
+waves in volume $V_b$ the incident number, squared weak vertex,
+time integral per unit time, and daughter density of states give
+\begin{equation}
+ (n_\nu V_b)\frac{\gp^2|C_{31}|^2}{2V_b^2}
+ (2\pi N)\frac{V_b r^2\dd r\,\dd\Omega_{\vb}}{(2\pi)^3}
+ (1+v)\trace(\D S).
+ \label{eq:volume}
+\end{equation}
+The factor $2\pi N$ restores the normalization of
+\eqn{eq:amplitude}. All powers of $V_b$ cancel. For a flat spin
+flip the single-center cross section times speed in units of $c$
+is $1.5808\times10^{-61}\,\mathrm{cm}^2$. Multiplication by
+$n_\nu c N$ reproduces \eqn{eq:R0}, also consistent with the
+ground-state spin sum and single-spin limit of Eqs.~(4) and (15)
+of the arXiv version of Ref.~\cite{Arvanitaki}. We use
+$\hbar c=1.973269805\times10^{-5}\eV\,\mathrm{cm}$,
+$\hbar=6.582119570\times10^{-16}\eV\,\mathrm{s}$, and a year
+of $31\,557\,600$ s. The numerical check sums outgoing helicities
+with four-component particle and antiparticle spinors in 768 tests.
+
+For moving parents a useful change of variables is
+$z=(q-r)/p$, $u=E+pz$, and $\vn=\vq/q$. Then
+\begin{align}
+ -1\le z\le1,\qquad
+ p(1+z)/2\le q\le u,\qquad r=q-pz,\nonumber\\
+ \xi=\va\cdot\vn=z+\frac{p(1-z^2)}{2q},\qquad \om=u-q .
+ \label{eq:thermal}
+\end{align}
+Changing the three-dimensional outgoing momentum to $\vq$ and
+averaging the initial azimuth about $\vn$ gives the measure
+$q r\,\dd q\,\dd z\,\dd\Omega_{\vn}/(8\pi)$ and weights
+\begin{equation}
+ D_T=1+\frac{q\xi-p\xi^2}{r},\qquad
+ D_L=1+\frac{2p\xi^2-p-q\xi}{r}
+ \label{eq:DT}
+\end{equation}
+on the transverse and longitudinal subspaces. For the circular spin
+use $fD_T+(1-f)D_L$ multiplying the shell weights of
+\eqn{eq:Qu}. For the slab apply $D_T$ to the two source directions
+perpendicular to $\vn$ and $D_L$ to the remaining direction. This
+decomposes the \emph{source}, even when the interfaces mix the fields.
+The average includes $(1+v)$ and \eqn{eq:fd}.
+
+The inclusive slab result for the relic ensemble is
+$5.68694\times10^{-16}\rateunit$ at $C=0$, a $1.20\%$ increase
+over the stationary parent. Changing the quadrature orders in
+$(p,z,c,\om)$ from $(44,14,38,128)$ to $(54,16,50,156)$, the
+contour, and the cutoff in $p/(k_{\rm B}T_\nu)$ from 55 to 60
+changes this result by less than $2\times10^{-9}$ relatively.
+The thermal photon rate is obtained independently in
+Appendix~\ref{app:move}.
+
+In the homogeneous model we checked \eqn{eq:Qu} against 960 direct
+intersections of \eqn{eq:Hq}. The largest absolute difference in
+$Z_j$ was below $2\times10^{-14}$. Integrating in the relative
+angle between incident and outgoing neutrinos at $C=0$ also
+reproduced the relic result. For \eqn{eq:late} a separate
+second-order solution of the steady density matrix and integration
+of the decay from $\ket v$ agreed with the jump calculation in
+240 tests to better than $10^{-12}$ relatively.
+
+
+% --- auxiliary ---
+\section{A driven auxiliary transition}\label{app:side}
+
+The exceptional source in \eqn{eq:source} admits an explicit
+one-sideband calculation. It tests how a weak transition can remain
+strong at optical transparency. Give $\ket s$ unit weak strength
+and no direct radiative coupling to the ground state. Assume that
+a separate bright state $\ket v$ carries the circular moment of
+\sect{sec:cal}. This requires matrix elements beyond a single
+shared spin flip. The control is a prescribed traveling wave with
+frequency $\om_c$ and wave vector $\om_c\hat{\bm z}$. Its rotating-wave
+coupling absorbs one control photon in $s\to v$. Let the physical
+transition frequencies be $Q-\om_c$ for $s$ and $Q$ for $v$.
+The empty ground state of the excitation sector is preserved.
+The corresponding block in the rotating frame is \eqn{eq:Hq}
+with $\om_s=\om_v=Q$.
+
+For a parent at rest let $\vq_\nu=-r\vb$ and
+$z=\hat{\vq}_\nu\cdot\hat{\bm z}$. The outgoing channel is now
+sampled at
+\begin{align}
+ \om_\gamma&=m-r+\om_c,\qquad
+ \vq_\gamma=\vq_\nu+\om_c\hat{\bm z},\nonumber\\
+ q_\gamma&=\sqrt{r^2+2r\om_c z+\om_c^2},\quad
+ \mu_z=(rz+\om_c)/q_\gamma.
+ \label{eq:shift}
+\end{align}
+Use $g^2=\alpha q_\gamma(1+\mu_z^2)/4$.
+A force on $v$ at the same outgoing frequency would leave a
+different daughter energy. The two rates do not interfere here.
+
+At $z=-1$ and $r=Q+\om_c$ the spin and photon frequencies coincide.
+Choose real $C$. The dark eigenvector in the $(v,\gamma,s)$ basis
+is proportional to $(0,-C,g)$. Its photonic probability is
+$C^2/(g^2+C^2)$, which also equals the group velocity in units of
+$c$ at this point. Including the moving intersection Jacobian,
+the weight of a unit auxiliary source and its monitored fraction
+in the narrow-width limit are
+\begin{align}
+ Z_s^{D}&=\frac{g^2}{g^2+2C^2},&
+ P_{\gamma|D}&=\frac{k C^2}{k C^2+b g^2}.
+ \label{eq:darkport}
+\end{align}
+Here $k$ is the photon escape half-width of \sect{sec:pole} and
+$b$ a true auxiliary loss half-width. Both are sent to zero with
+$a$ at fixed ratios and fixed $C\ne0$. The total contribution
+is proportional to $Z_s^D P_{\gamma|D}$. The $1/C$ in the
+monochromatic amplitude has not produced a divergent area.
+If $b=0$, taking arbitrarily long observation at fixed nonzero
+$C$ can produce a photon even at very small $C$. At $C=0$ a
+stored excitation cannot radiate through this channel.
+
+For the full angular calculation put $t=\om_\gamma-Q$,
+$v_0=t+\ii a$, $s_0=t+\ii b$, and $h_0=\om_\gamma-q_\gamma+\ii k$.
+The response to the auxiliary force is
+\begin{align}
+ \Delta_s&=v_0 h_0 s_0-g^2s_0-C^2 h_0,\nonumber\\
+ \begin{pmatrix}\mathcal G_{vs}\\ \mathcal G_{\gamma s}\\
+ \mathcal G_{ss}\end{pmatrix}
+ &=\frac1{\Delta_s}\begin{pmatrix} C h_0\\ C g\\ v_0h_0-g^2\end{pmatrix}.
+ \label{eq:side}
+\end{align}
+Integrate $\B1 r^2\,\dd r\,\dd z/(2\pi)$ times
+$k|\mathcal G_{\gamma s}|^2$ for photons, or times
+$-\Imat\mathcal G_{ss}$ for all conversions, over
+$0<r<m$, $-1<z<1$. The latter integrand includes
+$a|\mathcal G_{vs}|^2+b|\mathcal G_{ss}|^2$ as well. We split
+the radial integral around the three lossless roots and use a
+hyperbolic sine coordinate on the scale of each projected
+linewidth. A separate narrow-width check projects each mode with
+Jacobian $1+\partial_r\om_j$, differentiating the angular part
+of $g$ as well as $q_\gamma$.
+
+For $\om_c=10\,\mu\mathrm{eV}$, $C=1.1852\times10^{-8}\eV$,
+$d=d_0$ and $k=a$, the free unit-strength auxiliary line has
+$\B1(Q+\om_c)^2=2.01832\times10^{-16}\rateunit$.
+With $b=a/1000$ the inclusive count agrees with this value to
+the digits shown, while the photon rate is
+$2.194\times10^{-24}\rateunit$. For $b=0$ the corresponding
+photon rate rises to $2.01830\times10^{-16}\rateunit$.
+Varying the angular and radial quadratures and comparing to the
+narrow-width projection changes the integrated rates by less than
+$10^{-8}$ relatively. For the matched direction at $b=0$
+the dark population lifetime is approximately
+$(g^2+C^2)/(2k C^2)$, about 17 days for this choice of $k$.
+The example assumes a monochromatic rotating coupling and unlimited
+observation time. It does not assign a photon lifetime to a slab or
+assert that a specific spin has the required independent matrix
+element.
+
+
+% --- openings ---
+\section{Planar matching and finite dimensions}\label{app:open}
+
+\subsection{Surface normalization}
+
+For a source proportional to $\ee^{\ii(\beta x+p_z z)}$, the bulk
+particular solution for $\bm H$ multiplies its transverse and
+longitudinal projections by
+\begin{equation}
+ h_T=\frac{\sqrt{\alpha}\,\om^2 G}{q^2-\mu\om^2},\qquad
+ h_L=-\frac{\sqrt{\alpha}\,G}{\mu}.
+ \label{eq:ht}
+\end{equation}
+Indeed $\nabla\times\nabla\times\bm H=\om^2\bm B$ gives
+\eqn{eq:ht}, and substituting into \eqn{eq:medium} gives
+\eqn{eq:bulk}. Add the two homogeneous waves with wave numbers
+$\pm K$ for each polarization, and match the tangential electric
+and magnetic fields to outgoing waves at both faces. In this
+calculation one may rotate the three unit sources to $\hat{\bm y}$,
+$(-c,0,\sqrt{1-c^2})$, and $\hat{\vq}$. Their trace is unchanged.
+With the usual complex field amplitudes the total power per area is
+$(\Real k_0/2\om)\sum|A^{\rm out}|^2$. Substitution of
+$\bm f=G^{-1}\bm s-\sqrt{\alpha}\bm H$ into the source work
+$(\om L/2)\Imat Y$ gives \eqn{eq:flux}.
+
+For the reciprocal problem, take a vacuum wave incident from the
+left with $H_y=1$ or $E_y=1$. The corresponding scalar field inside
+is
+\begin{align}
+ U(z)&=\frac{2b_*}{K+b_*}
+ \frac{\ee^{\ii K z}+\rho\ee^{\ii K(2L-z)}}{1-\rho^2\ee^{2\ii K L}},
+ \nonumber\\
+ \rho&=\frac{K-b_*}{K+b_*},\qquad
+ b_*=\begin{cases} k_0 & (H_y),\\ \mu k_0 & (E_y).\end{cases}
+ \label{eq:wave}
+\end{align}
+For the $E_y$ wave multiply each forward or backward term by
+$(\mp K,0,-\beta)/(\om\mu)$ to recover $\bm H$, using the reversed
+parallel momentum. Incidence from the other face reverses the
+normal propagation directions. The overlap in \eqn{eq:reciprocal}
+uses the unconjugated reciprocal field. To see the normalization,
+apply the divergence theorem to
+$\bm E_1\times\bm H_2-\bm E_2\times\bm H_1$ with field 1 driven
+and field 2 incident. The only volume term is
+$\ii\om\sqrt{\alpha}G\,\bm f_j\cdot\bm H_2$.
+Outgoing waves cancel pairwise in the surface form. The incoming
+wave leaves $\pm 2 k_0 A^{\rm out}/\om$ on its face, so
+\begin{equation}
+ |A^{\rm out}_{j\lambda\pm}|
+ =\frac{\om^2\sqrt{\alpha} L |G|}{2k_0}
+ |\bm e_j\cdot\bm U_{\lambda\pm}|.
+ \label{eq:recnorm}
+\end{equation}
+Squaring, summing, and applying \eqn{eq:flux} gives
+\eqn{eq:reciprocal}. This derivation holds with reciprocal loss.
+
+\subsection{A subspace with no outgoing field}
+
+At fixed $\beta$ take gradients of scalar potentials that vanish at
+both faces. A source in this subspace has
+$\bm s=G_L\bm f$, $\bm H=-\sqrt{\alpha}\bm s$, and
+$\bm B=\bm E=0$, with zero tangential field at the boundary.
+This is a reducing subspace. Integration by parts makes it
+orthogonal to all divergence-free fields, and the uniform local
+operators preserve it. Only the longitudinal unit source has a
+projection there. Its potential is
+$\ee^{\ii(\beta x+p_z z)}/(\ii q)$. Subtract the harmonic extension
+of its boundary values. The gradient of that extension is
+orthogonal to the Dirichlet gradients and its norm follows from its
+boundary derivatives. Dividing by $L$ gives the projected fraction
+\begin{equation}
+ P_D=1-\frac{2\beta[\cosh(\beta L)-\cos(p_zL)]}
+ {L q^2\sinh(\beta L)}
+ \label{eq:dark}
+\end{equation}
+with continuous limits. In particular at $\beta=0$ this becomes
+$1-\sinc^2(p_z L/2)$. Thus $P_D\Imat G_L$ is a nonradiating
+contribution to $\Imat Y$ even inside the vacuum light cone.
+Subtracting this contribution provides an upper bound on the flux.
+Other losses need not vanish.
+
+\subsection{Vacuum-wave coefficient}
+
+In vacuum the two faces give
+$\sinc^2[(p_z\pm k_0)L/2]$ for each polarization. Set
+$\delta=\om-Q$ and $\ee^{-y}=(p_z+k_0)/m$. On the radiating
+cone $|\dd c|/k_0=\dd y/q$, and
+\begin{align}
+ 0\le y\le \tfrac12\ln(Q/|\delta|),\qquad
+ |p_z-k_0|=2|\delta|\ee^y .
+\end{align}
+The two sinc integrals join at $L\sqrt{Q|\delta|}$ to give the
+difference in \eqn{eq:bornL}. Integration by parts yields
+\begin{equation}
+ \mathcal H(t)=\tfrac12\sinc^2t+\sinc(2t)-\operatorname{Ci}(2t).
+ \label{eq:Ci}
+\end{equation}
+Its full-line area as a function of $|t|$ is $\pi$ by interchanging
+integrals. Near zero it is
+$3/2-\gamma_{\rm E}-\ln(2t)+O(t^2)$. Scaling $\delta=a u$,
+the line has weight $\dd u/(1+u^2)$ to leading order. The mean of
+$\ln|u|$ vanishes by inversion. The tails are integrable with the
+logarithmic weight and the smooth factors change the bracket by
+$o(1)$, giving \eqn{eq:thin}.
+
+\subsection{Finite lateral aperture at leading order}
+
+A check on the infinite-plate approximation is possible before
+feedback. Use a rectangular box and the resonant bare line
+$|G|^2=1/(\delta^2+a^2)$. For an isotropic transition or an
+orientation-averaged circular one, let $\bm l$ be the mismatch
+between the spin and photon wave vectors and set
+\begin{equation}
+ \dd P=\frac{V}{(2\pi)^3}\prod_i\sinc^2(l_i L_i/2)\,\dd^3\bm l,
+ \qquad \int\dd P=1 .
+ \label{eq:shape}
+\end{equation}
+The two independent directions give conditional density
+$l/(2q\om)$ on $2|\delta|\le l\le m$. Interchanging the
+$\delta,l$ integrals gives a ratio to the bulk coefficient of
+$\int_{l\le m}K(l)\dd P$, where
+\begin{align}
+ K(l)&=\frac{a^2}{Q^3 l}\int_{-l/2}^{l/2}
+ \frac{(Q-\delta)(Q+\delta)^2}{\delta^2+a^2}\dd\delta\nonumber\\
+ &=(1+a^2/Q^2)g_l-a^2/Q^2,\quad
+ g_l=\frac{\arctan(l/2a)}{l/2a}.
+ \label{eq:box}
+\end{align}
+Fourier transformation of the overlap of two boxes gives
+\begin{equation}
+ \int g_l\dd P=\frac a{2\pi}\int
+ \frac{\ee^{-2a|\bm t|}}{|\bm t|^2}
+ \prod_i(1-|t_i|/L_i)_+\,\dd^3\bm t .
+ \label{eq:boxreal}
+\end{equation}
+For $l>m$ at least one component has $|l_i|>m/\sqrt{3}$. A union
+bound on the three sinc tails gives
+\begin{equation}
+ \int_{l>m}g_l\,\dd P\le\frac{4\sqrt{3}\,g_m}{\pi m}\sum_i L_i^{-1}.
+\end{equation}
+For the stated box the resulting ratio is
+about $9.49\times10^{-7}$, compared with $2.64\times10^{-6}$
+in the infinite plate. This estimates an edge effect in the first
+term only. A finite box with feedback would require its own
+Maxwell solution.
+
+
+% --- slabmethod ---
+\section{Resolving the surface flux}\label{app:mesh}
+
+A uniform energy grid can miss very narrow lines and give a
+misleadingly small rate. We integrate the outgoing power and the
+inclusive spectrum by different methods.
+
+\subsection{Positive real-axis integral}
+For the $25\meV$ slab use the lossless, uncontrolled normal wave
+number $K_*$ as an integration coordinate only,
+\begin{equation}
+ K_*^2=k_0^2+\frac{2Q\alpha\om^2}{Q^2-\om^2}.
+ \label{eq:Kstar}
+\end{equation}
+The fields always use the actual damped $G$ of \eqn{eq:full}.
+Below $Q$ use $k_0/\om$ as the angle variable to remove the
+external grazing singularity. Above $Q$ keep $c$. At each of
+these fixed angles $K_*^2$ is strictly increasing on the respective
+frequency interval. For real $K_*$ split the integral at
+$K_*L=j\pi$ and cluster nodes quadratically toward each endpoint.
+For imaginary $K_*$ use $\operatorname{arsinh}(|K_*|L)$.
+This part also contributes to the propagating exterior flux.
+
+Retain $|K_*|\le JQ$. With $b_0=2\alpha/Q$,
+the omitted part lies within $|\om-Q|\le X_J$,
+\begin{equation}
+ \frac{X_J}Q=\max\left\{
+ \frac{b_0}{2(J^2-1)},\
+ (1-b_0/J^2)^{-1/2}-1\right\}.
+ \label{eq:cut}
+\end{equation}
+Below $Q$ this follows from $k_0^2\le\om^2$. Above $Q$ use
+$k_0^2\ge0$ on the radiating cone and $k_0\le 2Q<JQ$.
+Positivity in \eqn{eq:flux} bounds the entire missing flux by the
+inclusive integral over this band, including all directions.
+This procedure covers the EIT resonance even if the grid chosen
+from $K_*$ does not resolve it.
+
+\begin{table}[!htbp]
+\caption{Numerical control of the all-angle photon integral without
+a control field, in units of $10^{-16}\rateunit$.
+$n_c$ and $n_K$ are the angular and half-cell quadrature orders.
+The last column adds the inclusive contribution of the full omitted
+band to the retained flux.}\label{tab:grid}
+\begin{ruledtabular}
+\begin{tabular}{rrrrr}
+$J$ & $n_c$ & $n_K$ & Retained & With remainder\\
+\hline
+12 & 108 & 17 & 2.4957730 & 2.4962880\\
+12 & 144 & 20 & 2.4957729 & 2.4962878\\
+18 & 120 & 18 & 2.4960155 & 2.4962679\\
+18 & 156 & 22 & 2.4960155 & 2.4962679\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Inclusive contour and checks}
+
+For the inclusive rate integrate $q^2Y/\pi$ and take its imaginary
+part at the end. Continue the returning source factor as
+$\ee^{-\ii p_z z}$ with the \emph{same} complex $p_z$. The analytic
+continuation in \sect{sec:mx} permits a path joining real endpoints
+$\om_-,\om_+$ with
+\begin{equation}
+ \om=\om_-+(\om_+-\om_-)[t+\ii h t(1-t)]^j,
+ \qquad 0\le t\le1 .
+ \label{eq:contour}
+\end{equation}
+We use $j=2,3$ and vary $h$ between $0.22$ and $0.32$.
+For the open cone start at $\om_-=m s/(1+s)$,
+$s=\sqrt{1-c^2}$. We split the angular integral at the corresponding
+grazing thresholds $K_*L=i\pi$ with integer $i$. The inclusive
+integral for the entire slab starts at zero. For the remainder use
+$\om_\pm=Q\pm X_J$. The continuation is applied to a retarded
+response only. Products of outgoing amplitudes with their complex
+conjugates are evaluated on the real axis.
+
+At $J=18$, $X_J=5.03\,\mu\mathrm{eV}$. The omitted power is at most
+$2.524\times10^{-20}\rateunit$ using the numerical band integral.
+Table~\ref{tab:grid} reports quadrature convergence. The remainder
+inequality is analytic, while the endpoints in the table carry
+ordinary numerical integration errors. As a separate check, the
+open-cone work minus the projection in \eqn{eq:dark} approaches
+$2.49626\times10^{-16}\rateunit$ from the contour calculation.
+We do not assume the remaining material loss is exactly zero.
+
+We also test the small-coupling limit at $T_c=1\,\mathrm{ps}$.
+Reducing $\alpha$ to $10^{-9}$ of its reference value, the outgoing
+rate divided by the corresponding leading term is $0.9999915$.
+At zero feedback direct angular quadrature agrees with
+\eqn{eq:bornL} within $2\times10^{-10}$ relatively. For 9744
+sampled configurations we checked source work against the sum
+of volume loss and outgoing flux. The largest normalized mismatch
+was below $1.4\times10^{-9}$. On the propagating subset, reciprocal
+and directly matched powers agreed within $7\times10^{-11}$.
+The respective relative-error denominators were floored at
+$10^{-16}$ and $10^{-18}\eV^{-1}$. These checks probe the small
+and large coupling regimes independently.
+
+
+% --- moving ---
+\subsection{Escaping flux for moving parents}\label{app:move}
+
+One can perform the incident momentum average efficiently before
+evaluating the fields. Let $\theta_\nu=k_{\rm B}T_\nu$. In the region
+$p\le48\theta_\nu$, $|u-m|\le34\theta_\nu$, and
+$0<\om<38\meV$, the lower limit on $q$ in \eqn{eq:thermal}
+holds automatically. At fixed $u,\om$ define
+\begin{equation}
+ F_i=\int_{|u^2-m^2|/(2u)}^{48\theta_\nu}
+ \frac{(1+v)\,\dd P}{2p}\frac rq D_i,\qquad i=T,L .
+ \label{eq:F}
+\end{equation}
+Here $q=u-\om$, and the lower limit follows from $|u-E|\le p$.
+Writing $e_p=E-m$, the identity
+\begin{equation}
+ p\xi=u-m-\frac{(u-m)^2}{2q}+\frac{\om e_p}{q}
+\end{equation}
+reduces \eqn{eq:F} to cumulative integrals of
+$1,p,e_p,p e_p,e_p^2$ with measure $(1+v)\dd P/(2p^2)$.
+As a check, $\int q^2(2F_T+F_L)\dd u$ gives
+$3\av{(1+v)(E-\om)^2}$ up to the tails of the momentum integral.
+
+In \eqn{eq:reciprocal} project $\bm U$ perpendicular and parallel
+to $\vn=\vq/q$ before squaring, with weights $F_T,F_L$.
+Replace $q^2\dd c$ in \eqn{eq:Y} by $q^2\dd c\,\dd u$.
+At fixed $\om$ the change to $t=k_0/\om$ and
+$p_z=(q^2-\beta^2)^{1/2}$ has absolute Jacobian
+\begin{equation}
+ q^2\,\dd u\,\dd c/k_0=\om\,\dd t\,\dd p_z.
+\end{equation}
+This resolves the vacuum threshold. For $\om>Q$ we also
+split the $t$ integral at $(m-\om)^2-\beta^2=0$ when present,
+using the square root of the absolute value on each side,
+at fixed $K_*^2$. Both sides can contribute. The integration
+over $p_z$ is split at $u=m$.
+
+A separate inclusive calculation estimates the remainder.
+Outside the region of \eqn{eq:F}, the difference of the full and
+restricted work integrals is below $3.2\times10^{-21}\rateunit$.
+For the omitted band within it put $X=X_J$ and $z=Q+\ii X$.
+At each $u,c$ the function $zY$ continued with
+$\vq=(u-z)\vn$ has the positive measure in \eqn{eq:measure2}
+after summing the three source directions. Its Poisson kernel
+is at least $1/(2X)$ on the band. Thus the combined spin weight
+there is at most $2X\Imat[zY(z)]/(Q-X)$. Multiply by $\B1$
+and integrate over $u,c$, bounding both $q^2 F_i$ by their
+integrals with $D_i=2$ and $\om=Q-X$. At $J=12$ the result
+is $3.45\times10^{-19}\rateunit$.
+At $J=8$ increasing the angular, half-cell and $p_z$ orders
+from $(38,10,24)$ to $(56,12,32)$ changes the retained rate
+by $9\times10^{-6}$ relatively. With $J=12$ and $(68,14,40)$
+we obtain $2.5359\times10^{-16}\rateunit$ before and
+$2.5394\times10^{-16}\rateunit$ after adding both allowances.
+These estimates have the same numerical qualification as
+Table~\ref{tab:grid}.
+
+
+% --- angular ---
+\section{Isotropic angular bound}\label{app:iso}
+
+Let $p>0$ and set $\kappa=1$ by scaling. At fixed
+$\vq=q\vn$ the azimuthal average of $\D$ in Appendix~\ref{app:norm}
+has projectors $P_L=\vn\vn^{\mathsf T}$ and $P_T=\Id-P_L$.
+Now integrate over $\om$ at fixed $q$, using
+\begin{equation}
+ \xi=\frac{p^2+q^2-r^2}{2pq},\qquad
+ \frac{\dd\xi}{2}=\frac{r\,\dd\om}{2pq}.
+\end{equation}
+The weights including the radial Jacobian are, inside
+$|p-r|\le q\le p+r$,
+\begin{align}
+ w_T(q,r)&=\frac{q}{2p}(r+q\xi-p\xi^2),\nonumber\\
+ w_L(q,r)&=\frac{q}{2p}(r-p+2p\xi^2-q\xi).
+ \label{eq:kernels}
+\end{align}
+They are zero outside this triangle, with boundary values taken
+from inside. At fixed $\vq$, \eqref{eq:amplitude} and
+\eqref{eq:gram} imply $\int S\,\dd\om\preceq A$.
+The projectors have uniform directional averages
+$\Id/3$ and $2\Id/3$. Therefore
+\begin{align}
+ \av I_{\va}
+ &=\frac1{\calS}\int\dd q\int\frac{\dd\Omega_{\vn}}{4\pi}
+ \int_{\ell}^{h}\dd\om\sum_{\lambda=T,L}
+ w_\lambda\trace(P_\lambda S)\nonumber\\
+ &\le\frac13\int_0^\infty\dd q
+ \left(2\sup_{\rd\le r\le R}w_T+
+            \sup_{\rd\le r\le R}w_L\right).
+ \label{eq:envelope}
+\end{align}
+No rotational invariance of the target is needed. Replacing $\D$
+by $2\Id$ directly gives the simpler estimate
+\begin{equation}
+ \av I_{\va}\le\frac{R}{2p}
+ [(p+R)^2-\max(0,p-R,\rd-p)^2],
+ \label{eq:rough}
+\end{equation}
+which gives $1.68\times10^{-13}\rateunit$ for the full relic example.
+
+To retain the leading coefficient one, observe that at fixed $r$,
+$\int_0^\infty (2w_T+w_L)\dd q/3=r^2$, as follows by integrating
+a flat spin line. Bound each supremum by the value at $R$ plus
+the downward variation as $r$ increases to $R$. In the interior,
+\begin{align}
+ \frac{2p}{q}\partial_r w_T&=1+\frac{r(p^2-r^2)}{p q^2},\nonumber\\
+ \frac{2p}{q}\partial_r w_L&=1-\frac rp-\frac{2r(p^2-r^2)}{p q^2}.
+ \label{eq:deriv}
+\end{align}
+The weights enter at $q=p+r$ and at $q=p-r$ when $r<p$.
+The only downward jump occurs at $q=r-p$ for $r>p$. It is
+longitudinal with size $r(r-p)/p$ and boundary speed one.
+
+Let $V_T(r)$ and $V_L(r)$ denote downward variation per unit $r$
+integrated over $q$, including jumps. For $r>p$ the longitudinal
+interior derivative is nonnegative, so $V_L=r(r-p)/p$. Dropping
+the positive term in the first line of \eqn{eq:deriv} gives
+\begin{equation}
+ V_T\le \frac{r(r^2-p^2)}{2p^2}\log\frac{r+p}{r-p}
+ \le \frac{r^2}p .
+\end{equation}
+For $0<r<p$, $V_T=0$ and
+\begin{equation}
+ V_L\le\frac{r(p^2-r^2)}{p^2}\log\frac{p+r}{p-r}
+ \le\frac{2r^2}p .
+\end{equation}
+We used $\log[(1+x)/(1-x)]\le2x/(1-x^2)$ for $0<x<1$.
+Thus $(2V_T+V_L)/3\le r^2/p$. Integrating from $\rd$ to $R$
+and restoring $\kappa$ gives the second alternative of
+\eqn{eq:iso}. The point $q=0$ has zero measure and the estimates
+are locally integrable at $p=r$. \QED
+
+
+% --- limits ---
+\section{Limits of the bounds}\label{app:limits}
+
+\subsection{A massive daughter}
+
+For daughter mass $m_f>0$ and $E'=\sqrt{r^2+m_f^2}$ the
+left-chiral spin sum is proportional to
+$E'\Id-r\bm\sigma\cdot\vb$. Summing both final helicities gives
+$\D_f=\Id+(r/E')(\D-\Id)$. Changing from $r$ to $\om=E-E'$
+leaves the matrix weight
+\begin{equation}
+ rE'\D_f=r^2\D+r(E'-r)\Id .
+\end{equation}
+Both scalar coefficients are nondecreasing. For either fixed matrix
+$\D$ or $\Id$, replacing $s$ in $U(s)$ of \eqn{eq:kernel} by
+$\sqrt{w(s)}$ gives an averaged positive derivative bound
+$\calS[w'(s)/2+\sqrt{w'(s)^2/4+\sigma^2 w(s)^2}]$.
+This is at most $\calS[w'(s)+\sigma w(s)]$ for nonnegative,
+nondecreasing $w$. Add the two estimates and set
+$U=E-\ell$, $L_f=\max(m_f,E-h)$, $R_f=\sqrt{U^2-m_f^2}$.
+For $U>m_f$ one obtains
+\begin{equation}
+ I_f(\vp)\le\kappa\left[R_f U+\sigma(U^3-L_f^3)/3\right].
+ \label{eq:massive}
+\end{equation}
+Otherwise the rate vanishes. This is no larger than the simple
+massless fixed-direction bound. The massive path has
+$|\dd\vq/\dd\om|>1$, so this argument does not extend Theorem~2.
+
+\subsection{Why a fixed-momentum sum is insufficient}
+
+Take $0<\ell<h<m$, a stationary parent, and $n^3$ sites on a cubic
+grid of spacing $d_s$ and side parameter $L_s=n d_s$ with
+$m-\ell<\pi/d_s$. Give each site three unit transition channels.
+Use the discrete Fourier modes $\bm k=2\pi\bm j/L_s$ as an
+orthonormal one-excitation basis. Assign energy $m-|\bm k|$ to
+all three channels in $m-h<|\bm k|<m-\ell$, with remaining modes
+above $m$. This defines a positive, generally nonlocal Hamiltonian
+with $\kappa=1$ and the same fixed-$\vq$ spin sum as three flat
+lines. Each mode has squared overlap
+\begin{equation}
+ \prod_{i=1}^3
+ \frac{\sin^2(L_s\delta_i/2)}{n^2\sin^2(d_s\delta_i/2)},
+ \qquad \bm\delta=\vq-\bm k .
+ \label{eq:grid}
+\end{equation}
+At fixed $\vq$ the sum of \eqn{eq:grid} over $\bm k$ is one
+by completeness. Take the long-time limit first. Now $r=|\bm k|$
+for a mode in the shell. Its angular integral samples a sphere
+of precisely this radius. Since $|\bm\delta|^2=2r^2(1-\cos\theta)$,
+the cap $|\bm\delta|\le1/L_s$ occupies a fraction
+$1/(4L_s^2r^2)$ for large $L_s$. On it the product
+is at least $c_0=[2\sin(1/2)]^6$. Each mode triplet contributes
+at least $c_0/(4L_s^2)$ to $I$ after normalization by the three
+spin channels. There are asymptotically $L_s^3\vol/(2\pi^2)$
+triplets in the shell. Thus $I$ can grow at least as
+$c_0 L_s\vol/(8\pi^2)$ to leading order. This is consistent with
+the size term of Theorem~1 and demonstrates the need for additional
+dynamical input in Theorem~2.
+
+
+% --- refs ---
+\begin{thebibliography}{99}
+\raggedright
+\rightskip=1.05em plus 1fil\relax
+\bibitem{HZ}
+G.-y. Huang and S. Zhou, Probing the cosmic neutrino background
+through parametric fluorescence,
+\doiref{10.1103/f4zt-bbzv}{Phys. Rev. Lett. \textbf{136}, 081003 (2026)}.
+\bibitem{Supp}
+G.-y. Huang and S. Zhou, \arx{2507.10868v3}, main text and
+\href{https://arxiv.org/pdf/2507.10868v3\#page=10}{Supplemental Material}.
+HZ equation and page numbers refer to this combined version,
+in particular \href{https://arxiv.org/pdf/2507.10868v3\#page=3}{pp.~3--4}
+and \href{https://arxiv.org/pdf/2507.10868v3\#page=12}{pp.~12--14}.
+\bibitem{Akhmedov}
+E. Akhmedov, G. Arcadi, M. Lindner, and S. Vogl, Coherent scattering
+and macroscopic coherence: Implications for neutrino, dark matter and
+axion detection,
+\doiref{10.1007/JHEP10(2018)045}{J. High Energy Phys. \textbf{10} (2018) 045}.
+\bibitem{Hopfield}
+J. J. Hopfield, Theory of the contribution of excitons to the complex
+dielectric constant of crystals,
+\doiref{10.1103/PhysRev.112.1555}{Phys. Rev. \textbf{112}, 1555 (1958)}.
+\bibitem{Knoester1992Slab}
+Jasper Knoester.
+Exciton superradiance in molecular crystal slabs.
+{\em Journal of Luminescence}, 53:101--104, 1992. \href{https://doi.org/10.1016/0022-2313(92)90116-Q}{DOI}.
+\bibitem{Bjork1995Crossover}
+Gunnar Bj{\"o}rk, Stanley Pau, Joseph~M. Jacobson, Hui Cao, and Yoshihisa
+  Yamamoto.
+Excitonic superradiance to exciton-polariton crossover and the pole
+  approximations.
+{\em Physical Review B}, 52:17310, 1995. \href{https://doi.org/10.1103/PhysRevB.52.17310}{DOI}.
+\bibitem{Svidzinsky2008Cloud}
+Anatoly~A. Svidzinsky, Jun-Tao Chang, and Marlan~O. Scully.
+Dynamical evolution of correlated spontaneous emission of a single
+  photon from a uniformly excited cloud of {$N$} atoms.
+{\em Physical Review Letters}, 100:160504, 2008. \href{https://doi.org/10.1103/PhysRevLett.100.160504}{DOI}.
+\bibitem{Marsh2023Phonon}
+David J.~E. Marsh, Jamie~I. McDonald, Alexander~J. Millar, and Jan
+  Sch{\"u}tte-Engel.
+Axion detection with phonon-polaritons revisited.
+{\em Physical Review D}, 107:035036, 2023. \href{https://doi.org/10.1103/PhysRevD.107.035036}{DOI}.
+\bibitem{Arvanitaki}
+A. Arvanitaki, S. Dimopoulos, and M. Galanis, Superradiant interactions
+of the cosmic neutrino background, axions, dark matter, and reactor
+neutrinos, 
+\doiref{10.1103/PhysRevD.111.055015}{Phys. Rev. D \textbf{111}, 055015 (2025)},
+\arx{2408.04021}.
+\bibitem{Garcia}
+Y. Garcia del Castillo, G. Pierobon, D. Sengupta, and Y. Y. Y. Wong,
+Prospects for relic neutrino detection using nuclear spin experiments,
+\doiref{10.1103/kgk5-bf5x}{Phys. Rev. D \textbf{113}, 043061 (2026)}.
+\bibitem{Lasenby}
+R. Lasenby and A. Prabhu, Dark matter--electron scattering in materials:
+Sum rules and heterostructures,
+\doiref{10.1103/PhysRevD.105.095009}{Phys. Rev. D \textbf{105}, 095009 (2022)}.
+\bibitem{Catena}
+R. Catena and M. Iglicki, A general upper bound on the light dark
+matter scattering rate in materials,
+\doiref{10.1088/1475-7516/2025/08/088}{J. Cosmol. Astropart. Phys.
+\textbf{08} (2025) 088}.
+\bibitem{Barker}
+B. A. Barker, J. Epstein, L. James, Y. Kahn, E. A. Peterson, A. Prabhu,
+T. Trickle, and S. L. Watkins, First-principles upper bounds on dark
+matter-electron scattering rates from condensed matter sum rules,
+\arx{2608.05282}.
+\bibitem{Thoma}
+M. H. Thoma, Leontovich relations in thermal field theory,
+\doiref{10.1007/s100520000440}{Eur. Phys. J. C \textbf{16}, 513 (2000)}.
+\bibitem{Creminelli}
+P. Creminelli, O. Janssen, B. Salehian, and L. Senatore,
+Positivity bounds on electromagnetic properties of media,
+\doiref{10.1007/JHEP08(2024)066}{J. High Energy Phys. \textbf{08} (2024) 066}.
+\bibitem{Longo}
+P. Creminelli, A. Longo, B. Salehian, and A. Zahed,
+Analyticity and positivity of Green's functions without Lorentz,
+\doiref{10.1007/JHEP06(2026)135}{J. High Energy Phys. \textbf{06} (2026) 135}.
+\bibitem{Gustafsson}
+M. Gustafsson, Time-domain approach to the forward scattering sum rule,
+\doiref{10.1098/rspa.2009.0680}{Proc. R. Soc. A \textbf{466}, 3579 (2010)}.
+\bibitem{Bernland}
+A. Bernland, A. Luger, and M. Gustafsson, Sum rules and constraints on
+passive systems,
+\doiref{10.1088/1751-8113/44/14/145205}{J. Phys. A \textbf{44}, 145205 (2011)}.
+\bibitem{Welters}
+A. Welters, Y. Avniel, and S. G. Johnson, Speed-of-light limitations in
+passive linear media,
+\doiref{10.1103/PhysRevA.90.023847}{Phys. Rev. A \textbf{90}, 023847 (2014)}.
+\bibitem{Zhang}
+L. Zhang, F. Monticone, and O. D. Miller, All electromagnetic scattering
+bodies are matrix-valued oscillators,
+\doiref{10.1038/s41467-023-43221-2}{Nat. Commun. \textbf{14}, 7724 (2023)}.
+\bibitem{Fleischhauer}
+M. Fleischhauer and M. D. Lukin, Dark-state polaritons in
+electromagnetically induced transparency,
+\doiref{10.1103/PhysRevLett.84.5094}{Phys. Rev. Lett. \textbf{84}, 5094 (2000)}.
+\bibitem{Li}
+H. Li, V. A. Sautenkov, Y. V. Rostovtsev, G. R. Welch,
+P. R. Hemmer, and M. O. Scully, Electromagnetically induced
+transparency controlled by a microwave field,
+\doiref{10.1103/PhysRevA.80.023820}{Phys. Rev. A \textbf{80}, 023820 (2009)}.
+\bibitem{Finkelstein}
+R. Finkelstein, S. Bali, O. Firstenberg, and I. Novikova,
+A practical guide to electromagnetically induced transparency in atomic vapor,
+\doiref{10.1088/1367-2630/acbc40}{New J. Phys. \textbf{25}, 035001 (2023)}.
+\bibitem{Cui2005Efficiency}
+Guoqiang Cui and M.~G. Raymer.
+Quantum efficiency of single-photon sources in the cavity-{QED}
+  strong-coupling regime.
+{\em Optics Express}, 13:9660--9665, 2005. \href{https://doi.org/10.1364/OPEX.13.009660}{DOI}.
+\bibitem{Cui2006Spectra}
+Guoqiang Cui and M.~G. Raymer.
+Emission spectra and quantum efficiency of single-photon sources in
+  the cavity-{QED} strong-coupling regime.
+{\em Physical Review A}, 73:053807, 2006. \href{https://doi.org/10.1103/PhysRevA.73.053807}{DOI}.
+\bibitem{Auffeves2009Dephasing}
+Alexia Auff{\`e}ves, Jean-Michel G{\'e}rard, and Jean-Philippe Poizat.
+Pure emitter dephasing: A resource for advanced solid-state
+  single-photon sources.
+{\em Physical Review A}, 79:053838, 2009. \href{https://doi.org/10.1103/PhysRevA.79.053838}{DOI}.
+\bibitem{Auffeves2010Atom}
+A.~Auff{\`e}ves, D.~Gerace, J.-M. G{\'e}rard, M.~Fran{\c c}a Santos, L.~C.
+  Andreani, and J.-P. Poizat.
+Controlling the dynamics of a coupled atom-cavity system by pure
+  dephasing.
+{\em Physical Review B}, 81:245419, 2010. \href{https://doi.org/10.1103/PhysRevB.81.245419}{DOI}.
+\bibitem{Barnett}
+S. M. Barnett and R. Loudon, Theory of radiation pressure on
+magneto-dielectric materials,
+\doiref{10.1088/1367-2630/17/6/063027}{New J. Phys. \textbf{17}, 063027 (2015)},
+Eqs.~(23), (26), and (28).
+\bibitem{Schulz}
+K. M. Schulz, D. Jalas, A. Y. Petrov, and M. Eich, Reciprocity
+approach for calculating the Purcell effect for emission into an
+open optical system,
+\doiref{10.1364/OE.26.019247}{Opt. Express \textbf{26}, 19247 (2018)}.
+\bibitem{Gorecki2025Information}
+Wojciech G{\'o}recki, Xi~Lu, Chiara Macchiavello, and Lorenzo Maccone.
+Mutual information bounded by {Fisher} information.
+{\em Physical Review Research}, 7:L022013, 2025. \href{https://doi.org/10.1103/PhysRevResearch.7.L022013}{DOI}.
+\bibitem{Kubo}
+R. Kubo, Statistical-mechanical theory of irreversible processes. I.
+General theory and simple applications to magnetic and conduction
+problems,
+\doiref{10.1143/JPSJ.12.570}{J. Phys. Soc. Jpn. \textbf{12}, 570 (1957)}.
+\bibitem{Gesztesy}
+F. Gesztesy and E. Tsekanovskii, On matrix-valued Herglotz functions,
+Math. Nachr. \textbf{218}, 61 (2000), \arx{funct-an/9712004}.
+\bibitem{Onishi2025Weight}
+Yugo Onishi and Liang Fu.
+Quantum weight: A fundamental property of quantum many-body systems.
+{\em Physical Review Research}, 7:023158, 2025. \href{https://doi.org/10.1103/PhysRevResearch.7.023158}{DOI}.
+\bibitem{Clerk}
+A. A. Clerk, M. H. Devoret, S. M. Girvin, F. Marquardt, and
+R. J. Schoelkopf, Introduction to quantum noise, measurement,
+and amplification,
+\doiref{10.1103/RevModPhys.82.1155}{Rev. Mod. Phys. \textbf{82}, 1155 (2010)}.
+\end{thebibliography}
+
+\end{document}

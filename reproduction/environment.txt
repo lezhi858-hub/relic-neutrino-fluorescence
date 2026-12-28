@@ -1,0 +1,10 @@
+Reference execution on 64-bit Windows
+Python 3.12.16
+numpy==2.3.5
+scipy==1.18.1
+mpmath==1.4.1
+matplotlib==3.11.2
+reportlab==4.4.10
+BLAS, MKL, OMP and NUMEXPR threads set to 1 in reproduce.py.
+Use requirements.txt for compatible installations. This file records
+the reference environment and does not specify required exact versions.

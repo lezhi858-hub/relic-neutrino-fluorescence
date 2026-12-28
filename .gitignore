@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+Thumbs.db
+/reproduction/tables/
+/reproduction/figures/
+/reproduction/checks.txt
+/paper/*.aux
+/paper/*.log
+/paper/*.out
+/paper/*.blg
+/paper/*.bbl
+/paper/*Notes.bib
+/paper/paper.pdf
+/paper/*.synctex.gz
